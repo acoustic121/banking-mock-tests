@@ -15,14 +15,228 @@ DEV = re.compile(r'[ऀ-ॿ]')
 OPT = re.compile(r'^\s*[\(\[]?([A-Ea-e])\s*[\)\.\]]\s*(.*)$')
 OPT_SP = re.compile(r'^\s*([A-E])\s+(\S.*)$')
 JUNK = re.compile(
-    r'SHEETAL|USE CODE|OLIVEBOARD|MAXIMUM DISCOUNT|t\.me/|sheetalshar|THOUGHT OF THE DAY|supercoaching|'
+    r'SHEETAL\s*SHARMA|SHEETALTO|USE CODE|OLIVEBOARD|MAXIMUM DISCOUNT|t\.me/|sheetalshar|THOUGHT OF THE DAY|supercoaching|'
     r'Download the|testbook\.com|MA.AM OFFICIAL|^\s*@\s*\d|Month Best MCQs|Month Revision|^(BANK|SSC|UPSC|RAILWAY|STATE EXAM)$', re.I)
 TICKCH = '✓✔✅☑√'
 TICK = re.compile('[' + TICKCH + ']')
 BULLET = re.compile(r'^\s*([•●▪◦\-–—*]|\d{1,2}\s*[\)\.]|[A-Za-z]\s*[\)])\s+')
 
 
-def page_lines(page):
+# ----------------------------------------------------------------------------------------------
+# OCR for slides whose text is baked into an image (macOS Vision via tools/ocr_vision.swift)
+# ----------------------------------------------------------------------------------------------
+import subprocess, tempfile, shutil
+OCR = {}          # (pdf path, page index) -> list of line dicts (same shape as page_lines output)
+HERE = os.path.dirname(os.path.abspath(__file__))
+AD = re.compile(r'oliveboard|testbook|download|super\s*pass|coupon|375\+|exams covered|telegram|instagram|youtube|'
+                r'www\.|\.com|home\s*work|comment\s*box|subscribers|GA WITH SHEETAL|follow us|scan the qr|better preparation|'
+                r'question batch|score booster|exam-oriented|performance improvement|topic-wise|leads to bigger|mains 20\d\d|'
+                r'all-in-one guide|thank\s*you|hinglish|ace banking|with ga!|rrb exam with', re.I)
+OPT_START = re.compile(r'^\s*[\(\[]?[A-Ea-e]\s*[\)\.\]]')
+
+
+def ocr_binary():
+    """Path of the compiled OCR helper (compiled on first use, about a minute), or None if unavailable."""
+    exe = os.path.join(HERE, '.bin', 'ocr_vision')
+    src = os.path.join(HERE, 'ocr_vision.swift')
+    if os.path.exists(exe) and os.path.getmtime(exe) >= os.path.getmtime(src):
+        return exe
+    if sys.platform != 'darwin' or not shutil.which('swiftc'):
+        return None
+    os.makedirs(os.path.dirname(exe), exist_ok=True)
+    print('  (first use: compiling the OCR helper, this takes about a minute)')
+    r = subprocess.run(['swiftc', '-O', src, '-o', exe], capture_output=True, text=True)
+    return exe if r.returncode == 0 and os.path.exists(exe) else None
+
+
+# the OCR sometimes returns Cyrillic look-alikes for Latin letters (e.g. "А)" for "A)")
+_CYR = str.maketrans({'А': 'A', 'В': 'B', 'С': 'C', 'Е': 'E', 'Н': 'H', 'К': 'K', 'М': 'M', 'О': 'O', 'Р': 'P', 'Т': 'T', 'Х': 'X',
+                      'а': 'a', 'в': 'B', 'с': 'c', 'е': 'e', 'о': 'o', 'р': 'p', 'х': 'x', 'у': 'y', 'і': 'i', 'ѕ': 's'})
+
+
+def _fix_ocr(lines):
+    out = []
+    for l in lines:
+        l = dict(l)
+        l['t'] = l['t'].translate(_CYR)
+        if AD.search(l['t']):
+            continue                      # ad/banner text (also applied to cached OCR lines)
+        l['t'] = re.sub(r'\b(?:Al|Ai)\b(?=[- ](?:powered|based|driven|enabled|assisted|led|tool|platform|model|chatbot|agent|fintech))', 'AI', l['t'])
+        if OPT_START.match(l['t']):
+            l['t'] = re.sub(r'(?<=[A-Z]{3}) [Vv√]$', '', l['t'])   # a hand-drawn tick after an ALL-CAPS answer, read as "V"
+        out.append(l)
+    return out
+
+
+def _native_lines(page):
+    L, _ = page_lines(page, native_only=True)
+    return [l for l in L if not JUNK.search(l['t'])]
+
+
+def needs_ocr(page):
+    if len(_native_lines(page)) > 3:
+        return False
+    area = page.rect.width * page.rect.height
+    return any((b[2] - b[0]) * (b[3] - b[1]) > 0.18 * area for b in (im['bbox'] for im in page.get_image_info()))
+
+
+def _classify(img, box):
+    """'red' | 'blue' | 'dark' for the ink inside box (pixel coords) - used to drop hand-written marks."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    crop = img.crop((max(x0, 0), max(y0, 0), max(x1, x0 + 1), max(y1, y0 + 1)))
+    px = list(crop.getdata())
+    red = sum(1 for r, g, b in px if r > 150 and g < 95 and b < 95)
+    blue = sum(1 for r, g, b in px if b > 140 and r < 100 and g < 130 and b - r > 60)
+    dark = sum(1 for r, g, b in px if r < 110 and g < 110 and b < 110)
+    ink = red + blue + dark
+    if ink == 0:
+        return 'dark'
+    if red / ink > 0.35:
+        return 'red'
+    if blue / ink > 0.35:
+        return 'blue'
+    return 'dark'
+
+
+def _first_glyph_bars(img, tok, iw, ih):
+    """Number of wide horizontal bars in the first real glyph of a token: 2 for the rupee sign, 1 for a digit 7.
+    Thin leading glyphs (a bracket) are skipped."""
+    x, y, h = tok['x'] * iw, tok['y'] * ih, tok['h'] * ih
+    crop = img.crop((max(int(x) - 4, 0), int(y), int(x + max(h * 2.2, 12)), int(y + h))).convert('L')
+    W, H = crop.size
+    px = crop.load()
+    col_ink = [any(px[c, r] < 140 for r in range(H)) for c in range(W)]
+    groups, c = [], 0
+    while c < W:
+        if col_ink[c]:
+            s = c
+            while c < W and col_ink[c]:
+                c += 1
+            groups.append((s, c))
+        else:
+            c += 1
+    for (x0, x1) in groups[:3]:
+        gw = x1 - x0
+        if gw < 0.3 * h:               # bracket, comma, dot, or a narrow digit such as 1
+            continue
+        clusters, inrun = 0, False
+        for r in range(H):
+            frac = sum(1 for cc in range(x0, x1) if px[cc, r] < 140) / gw
+            if frac >= 0.6 and not inrun:
+                clusters += 1
+                inrun = True
+            elif frac < 0.6:
+                inrun = False
+        return clusters
+    return 0
+
+
+def _fix_rupee(text, toks, img, iw, ih, confirmed=frozenset()):
+    """The OCR reads the rupee sign as 7, Z, ', ` or a dot. Decide by the glyph shape and put a real ₹ back."""
+    pos = 0
+    for tk in toks or []:
+        i = text.find(tk['s'], pos)
+        if i < 0:
+            continue
+        pos = i + len(tk['s'])
+        first = tk['s'][0]
+        bars = _first_glyph_bars(img, tk, iw, ih)
+        if bars >= 2 or first in '·`' or tk['s'] in confirmed:
+            text = text[:i] + '₹' + tk['s'][1:] + text[pos:]
+            pos = i + len(tk['s'])
+    return text
+
+
+def run_ocr(path, doc):
+    """Fill OCR[(doc.name, i)] for pages of doc that need it. Results are cached by file content in tools/.cache/."""
+    todo = [i for i, p in enumerate(doc) if needs_ocr(p)]
+    if not todo:
+        return 0
+    import hashlib as _h
+    h = _h.sha1()
+    with open(path, 'rb') as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b''):
+            h.update(chunk)
+    cdir = os.path.join(HERE, '.cache')
+    cfile = os.path.join(cdir, f'ocr-v8-{h.hexdigest()[:16]}.json')
+    if os.path.exists(cfile):
+        cached = json.load(open(cfile))
+        for i in todo:
+            if str(i) in cached:
+                OCR[(doc.name, i)] = [dict(l, cols=tuple(l['cols'])) for l in cached[str(i)]]
+        if all((doc.name, i) in OCR for i in todo):
+            return len(todo)
+    exe = ocr_binary()
+    if not exe:
+        print('  OCR is not available on this computer (needs macOS with Xcode command line tools): '
+              f'{len(todo)} image-only slides in this PDF are skipped.')
+        return 0
+    from PIL import Image
+    # Oliveboard-style PDFs carry a text watermark on (almost) every slide; their image slides are real content.
+    # In other PDFs image slides are mostly ads/infographics, so there only prose-like lines count as explanation text.
+    olive = sum(1 for p in doc if re.search(r'SHEETAL|OLIVEBOARD', p.get_text('text'))) >= 0.5 * len(doc)
+    tmp = tempfile.mkdtemp(prefix='bp_ocr_')
+    try:
+        zoom = 3.0
+        files = []
+        for i in todo:
+            fn = os.path.join(tmp, f'p{i}.png')
+            doc[i].get_pixmap(matrix=fitz.Matrix(zoom, zoom)).save(fn)
+            files.append(fn)
+        results = {}
+        for k in range(0, len(files), 40):
+            out = subprocess.run([exe] + files[k:k + 40], capture_output=True, text=True).stdout
+            for line in out.splitlines():
+                try:
+                    d = json.loads(line)
+                    results[d['path']] = d.get('lines', [])
+                except json.JSONDecodeError:
+                    pass
+        for i, fn in zip(todo, files):
+            img = Image.open(fn).convert('RGB')
+            W, H = doc[i].rect.width, doc[i].rect.height
+            iw, ih = img.size
+            lines = []
+            # a token confirmed as a rupee amount once on the slide is the same amount when it appears again (e.g. in a recap line)
+            confirmed = {tk['s'] for o in results.get(fn, []) for tk in o.get('toks', [])
+                         if tk['s'][0] in '·`' or _first_glyph_bars(img, tk, iw, ih) >= 2}
+            for o in results.get(fn, []):
+                t = re.sub(r'\s+', ' ', o['t']).strip()
+                t = _fix_rupee(t, o.get('toks'), img, iw, ih, confirmed)
+                if o.get('conf', 1) < 0.45 or len(re.sub(r'[^A-Za-z0-9]', '', t)) < 2:
+                    continue
+                if JUNK.search(t) or AD.search(t):
+                    continue
+                box = (o['x'] * iw, o['y'] * ih, (o['x'] + o['w']) * iw, (o['y'] + o['h']) * ih)
+                ink = _classify(img, box)
+                # hand-written pen marks are red/blue; keep a red line only if it is an option (the highlighted answer)
+                if ink == 'blue' or (ink == 'red' and not OPT_START.match(t)):
+                    continue
+                if OPT_START.match(t):
+                    # typed answer highlight sits at the left; hand-written notes are further right on the same row
+                    bw = box[2] - box[0]
+                    left = (box[0], box[1], box[0] + max(min(bw, 170), bw * 0.4), box[3])
+                    ink = _classify(img, left)
+                color = 0xff0000 if ink == 'red' else 0x0
+                bb = [o['x'] * W, o['y'] * H, (o['x'] + o['w']) * W, (o['y'] + o['h']) * H]
+                words = t.split()
+                prose = len(words) >= 5 and t[-1] in '.!?:'
+                weak = (len(words) < 3) if olive else not prose
+                lines.append(dict(t=t, c=color, f=0, font='ocr', y=bb[1], x=bb[0], bb=bb, cols=(color,),
+                                  size=round(bb[3] - bb[1]), tick=False, ocr=True, weak=weak))
+            lines.sort(key=lambda l: (round(l['y'] / 5), l['x']))
+            OCR[(doc.name, i)] = lines
+        os.makedirs(cdir, exist_ok=True)
+        json.dump({str(i): OCR[(doc.name, i)] for i in todo}, open(cfile, 'w'))
+        return len(todo)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def page_lines(page, native_only=False):
+    key = (page.parent.name, page.number)
+    if not native_only and key in OCR:
+        return _fix_ocr(OCR[key]), []
     raw = []
     for b in page.get_text("dict")["blocks"]:
         if b["type"] != 0:
@@ -104,9 +318,12 @@ def norm(s):
 
 
 def qsame(a, b):
+    import difflib
     na, nb = norm(a), norm(b)
-    n = min(len(na), len(nb), 60)
-    return n >= 12 and na[:n] == nb[:n]
+    n = min(len(na), len(nb), 80)
+    if n < 12:
+        return False
+    return na[:n] == nb[:n] or difflib.SequenceMatcher(None, na[:n], nb[:n]).ratio() >= 0.88
 
 
 def option_seq(L, rx, gappy=False):
@@ -117,8 +334,8 @@ def option_seq(L, rx, gappy=False):
         if not m:
             continue
         k = m.group(1).upper()
-        if k == want or (gappy and k > want[0] if False else False):
-            pass
+        if l.get('ocr') and not gappy and seq and len(seq) == ord(want) - 65 and k < want:
+            k = want                      # OCR read the marker wrongly, e.g. "(d)" as "(a)"
         if gappy:
             if (not seq and k <= "C") or (seq and k > seq[-1][1]):
                 seq.append((i, k, m.group(2)))
@@ -228,6 +445,7 @@ def detect_answer(qp, ap, qpage, apage):
 def explanation(doc, idxs):
     """text paragraphs from pages in idxs, English only."""
     paras = []
+    ocr_only = []
     for i in idxs:
         L, _ = page_lines(doc[i])
         L = [l for l in L if not JUNK.search(l["t"])]
@@ -235,6 +453,8 @@ def explanation(doc, idxs):
         prev = None
         cur = None
         for l in L:
+            if l.get("weak"):
+                continue
             t = l["t"]
             if DEV.search(t):
                 t = cut_hi(t)
@@ -252,13 +472,18 @@ def explanation(doc, idxs):
             if newp:
                 cur = [t]
                 paras.append(cur)
+                ocr_only.append(bool(l.get('ocr')))
             else:
                 cur.append(t)
+                ocr_only[-1] = ocr_only[-1] and bool(l.get('ocr'))
             prev = l
     out = []
-    for p in paras:
+    for p, was_ocr in zip(paras, ocr_only):
         s = tidy(" ".join(p))
         s = re.sub(r'^[•●▪◦\-–—*]\s*', '', s)
+        # text read by OCR must look like a sentence/bullet; infographic fragments ("35 lakh v") are dropped
+        if was_ocr and not (len(s.split()) >= 3 and s[-1:] in '.!?:'):
+            continue
         if len(s) > 2:
             out.append(s)
     return out
@@ -266,6 +491,9 @@ def explanation(doc, idxs):
 
 def parse_pdf(path):
     doc = fitz.open(path)
+    n_ocr = run_ocr(path, doc)
+    if n_ocr:
+        print(f'  OCR read {n_ocr} image-only slides')
     pages = [parse_page(p) for p in doc]
     gap = {}
     for i, p in enumerate(doc):
@@ -287,6 +515,17 @@ def parse_pdf(path):
             same = qsame(nx["q"], pp["q"])
         if same:
             ap = nx
+            # hand-written marks (a tick, an arrow) can end up appended to an option on one of the two slides: keep the cleaner text
+            other = {o['k']: o['t'] for o in ap['opts']}
+            otexts = []
+            for o in pp['opts']:
+                a_t = other.get(o['k'])
+                keep = o['t']
+                if a_t and len(o['t']) > len(a_t) and o['t'].startswith(a_t):
+                    tail = o['t'][len(a_t):]
+                    if re.fullmatch(r'\s*(?:[Vv\u221a\u2713/\\xX]|[\u2192\-\u2013\u2014>]+.*|\W+)\s*', tail):
+                        keep = a_t            # the extra tail is a hand-written tick/arrow/note
+                otexts.append(keep)
             ans, how = detect_answer(pp, ap, doc[i], doc[i + 1])
             last = i + 1
         else:
@@ -300,12 +539,17 @@ def parse_pdf(path):
         while j < n and pages[j] is None and j - last <= 4:
             ex.append(j)
             j += 1
-        qs.append(dict(q=pp["q"], o=[o["t"] for o in pp["opts"]], a=ans, how=how, pg=i + 1, ex=ex, _doc=doc,
+        qs.append(dict(q=pp["q"], o=(otexts if same else [o["t"] for o in pp["opts"]]), a=ans, how=how, pg=i + 1, ex=ex, _doc=doc,
+                       ocr=any((doc.name, k) in OCR for k in [i, last]),
                        tail=(ap["tail"] if same else [])))
         i = last + 1
     for q in qs:
         tl=q.pop("tail")
+        ex_pages = list(q["ex"])
         q["e"] = ([tidy(" ".join(tl))] if tl else []) + explanation(doc, q.pop("ex"))
+        if q["e"] and not q["ocr"]:
+            q["ocr"] = any(l.get("ocr") and not l.get("weak") and not JUNK.search(l["t"])
+                           for k in ex_pages for l in page_lines(doc[k])[0])
         q.pop("_doc")
     return qs, doc
 
@@ -407,7 +651,10 @@ def main():
             for prefix, letter in overrides.get(slug(name), {}).items():
                 if q['q'].lower().startswith(prefix.lower()) and 0 <= ord(letter) - 65 < len(q['o']):
                     ai = ord(letter) - 65
-            rows.append(dict(id=qid(q['q']), q=q['q'], o=q['o'], a=ai, e=clean_expl(q['e'])))
+            row = dict(id=qid(q['q']), q=q['q'], o=q['o'], a=ai, e=clean_expl(q['e']))
+            if q.get('ocr'):
+                row['ocr'] = 1      # text was read from an image (OCR): numbers may need a check
+            rows.append(row)
         # two different questions can share a hash only if text is identical; make ids unique anyway
         ids = collections.Counter(r['id'] for r in rows)
         for r in rows:
@@ -444,7 +691,7 @@ def main():
         json.dump(dict(id=b['tid'], title=b['title'], questions=b['rows']),
                   open(os.path.join(out, 'tests', b['tid'] + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
         index.append(dict(id=b['tid'], title=b['title'], tag=tag_of(b['title']), count=len(b['rows']),
-                          withExpl=sum(1 for r in b['rows'] if r['e']), withAi=sum(1 for r in b['rows'] if r.get('ai')),
+                          withExpl=sum(1 for r in b['rows'] if r['e']), withAi=sum(1 for r in b['rows'] if r.get('ai')), withOcr=sum(1 for r in b['rows'] if r.get('ocr')),
                           file=f"data/tests/{b['tid']}.json", added=old.get(b['tid'], {}).get('added', today)))
     index.sort(key=lambda t: t['title'].lower())
     json.dump(index, open(idx_path, 'w'), ensure_ascii=False, indent=1)

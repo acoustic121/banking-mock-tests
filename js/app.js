@@ -364,7 +364,7 @@ function renderAttempt() {
     <div class="exam-body">
       <section class="qwrap">
         <div class="qhead"><span class="qno">Question No.${run.idx + 1} <span class="muted" style="font-weight:500">of ${n}</span></span>
-          <span class="pill m">+${fmtNum(m.correct)} / &minus;${fmtNum(m.wrong)}</span>${run.marked[q.id] ? '<span class="pill mk">Marked for review</span>' : ''}
+          <span class="pill m">+${fmtNum(m.correct)} / &minus;${fmtNum(m.wrong)}</span>${run.marked[q.id] ? '<span class="pill mk">Marked for review</span>' : ''}${q.ocr ? '<span class="pill ocr" title="Read from an image in the PDF (OCR). If a number looks odd, check the PDF.">OCR</span>' : ''}
           <span class="spacer"></span><span class="tm">${ICON.clock.replace('<svg', '<svg style="width:16px;height:16px;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:2;margin-right:4px"')}<span id="qtime">${fmtDur(run.times[q.id] || 0)}</span></span></div>
         <div class="qscroll" id="qscroll"><p class="qtext">${esc(q.q)}</p>
           <div class="opts">${q.o.map((o, i) => `<button class="opt ${sel === i ? 'sel' : ''}" data-act="pick" data-i="${i}"><span class="l">${LET[i]}</span><span>${esc(o)}</span></button>`).join('')}</div></div>
@@ -525,6 +525,7 @@ function renderSolution() {
           ${q.e && q.e.length
             ? `<div class="expl"><h4>${ICON.bulb.replace('<svg', '<svg style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2"')} Explanation${q.ai ? ' <span class="ai-tag" title="Written by AI because the source PDF has no explanation. Treat it as a study aid and verify facts.">AI-generated &middot; verify</span>' : ''}</h4><ul>${q.e.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>`
             : '<div class="expl none">The source PDF has no explanation for this question.</div>'}
+          ${q.ocr ? '<div class="ocr-note">This question was read from an image in the PDF (OCR). If a number or name looks odd, check it against the PDF.</div>' : ''}
         </div>
         <div class="qfoot">
           <button class="btn ghost" data-act="sprev" ${pos <= 0 ? 'disabled' : ''}>Previous</button>

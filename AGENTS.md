@@ -42,6 +42,18 @@ first bullet = why the marked correct option is right, the rest = useful related
 Rules for writing explanations: never contradict the marked correct answer; do not invent numbers, dates or names you are not sure of
 (many questions are about 2026 events you may not know - then stick to what the question states plus well-established background).
 
+## Image-only slides (OCR)
+Some slides have their question, options or explanation baked into a picture (no selectable text). `build_tests.py` reads those with
+the macOS Vision OCR helper `tools/ocr_vision.swift` (compiled automatically on first use, ~1 minute, into `tools/.bin/`; OCR results are
+cached in `tools/.cache/`; both folders are git-ignored). OCR needs a Mac with Xcode command-line tools; on other systems image-only slides are skipped
+and the build says so.
+- Hand-written red/blue pen marks are ignored; ad slides are filtered out; the rupee sign (which OCR misreads as 7, Z or a dot) is repaired by glyph shape.
+- Questions read via OCR carry `"ocr": 1` and show an "OCR" chip in the app, because numbers or names can still be misread.
+- **After adding a PDF, check for lost questions**: compare the number of questions with the PDF's page count and look at the build's
+  "skipped" notes. A PDF with many pages but few questions usually means image-only slides or a new layout.
+- Known limit: if a slide marks the answer only by hand-writing (a pen tick), the answer cannot be read and the question is skipped.
+  If the printed red answer and a pen note disagree, the printed one is used.
+
 ## What the parser expects (slide-style PDFs)
 Each question is a slide with the options A-E, followed by a second slide (or the same slide) where the right answer is marked:
 text colour change (red / yellow), a tick mark, a lone answer letter, or an option highlighted by a coloured box.

@@ -3,9 +3,10 @@
   "id": "august-2026-banking-financial-current-affairs-mcqs",
   "title": "August 2026 Banking & Financial Current Affairs MCQs",
   "tag": "Banking & Financial CA",
-  "count": 34,
-  "withExpl": 34,
+  "count": 49,
+  "withExpl": 49,
   "withAi": 0,
+  "withOcr": 17,
   "file": "data/tests/august-2026-banking-financial-current-affairs-mcqs.json",
   "added": "2026-12-30"
  },
@@ -16,6 +17,7 @@
   "count": 59,
   "withExpl": 9,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/banking-financial-current-affairs-july-2026.json",
   "added": "2026-12-30"
  },
@@ -26,6 +28,7 @@
   "count": 33,
   "withExpl": 13,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/digital-awareness-upi-rtgs-neft-ppi-imps-aeps-for-bank.json",
   "added": "2026-12-30"
  },
@@ -36,6 +39,7 @@
   "count": 56,
   "withExpl": 28,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/govt-schemes-1.json",
   "added": "2026-12-30"
  },
@@ -53,9 +57,10 @@
   "id": "july-2026-banking-financial-current-affairs-top-75-mcqs",
   "title": "July 2026 Banking & Financial Current Affairs Top 75 MCQs",
   "tag": "Banking & Financial CA",
-  "count": 32,
-  "withExpl": 31,
+  "count": 55,
+  "withExpl": 54,
   "withAi": 0,
+  "withOcr": 25,
   "file": "data/tests/july-2026-banking-financial-current-affairs-top-75-mcqs.json",
   "added": "2026-12-30"
  },
@@ -66,6 +71,7 @@
   "count": 134,
   "withExpl": 6,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/july-2026-monthly-cal.json",
   "added": "2026-12-30"
  },
@@ -76,6 +82,7 @@
   "count": 105,
   "withExpl": 3,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/monthly-ca-aug-2026-priya-mam-testbook.json",
   "added": "2026-12-30"
  },
@@ -86,6 +93,7 @@
   "count": 103,
   "withExpl": 1,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/monthly-ca-nov-2026.json",
   "added": "2026-12-30"
  },
@@ -93,9 +101,10 @@
   "id": "october-2026-banking-financial-current-affairs-mcqs",
   "title": "October 2026 Banking & Financial Current affairs MCQs",
   "tag": "Banking & Financial CA",
-  "count": 74,
-  "withExpl": 66,
+  "count": 76,
+  "withExpl": 73,
   "withAi": 0,
+  "withOcr": 12,
   "file": "data/tests/october-2026-banking-financial-current-affairs-mcqs.json",
   "added": "2026-12-30"
  },
@@ -103,9 +112,10 @@
   "id": "october-2026-top-150-mcqs-monthly-current-affairs-mcqs-one-shot",
   "title": "October 2026 Top 150 MCQs Monthly Current Affairs MCQs One shot",
   "tag": "Monthly Current Affairs",
-  "count": 136,
-  "withExpl": 128,
+  "count": 137,
+  "withExpl": 129,
   "withAi": 0,
+  "withOcr": 1,
   "file": "data/tests/october-2026-top-150-mcqs-monthly-current-affairs-mcqs-one-shot.json",
   "added": "2026-12-30"
  },
@@ -116,6 +126,7 @@
   "count": 40,
   "withExpl": 4,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/rrb-clerk-pyq.json",
   "added": "2026-12-30"
  },
@@ -126,6 +137,7 @@
   "count": 48,
   "withExpl": 48,
   "withAi": 0,
+  "withOcr": 1,
   "file": "data/tests/rrb-clerk-static-1.json",
   "added": "2026-12-30"
  },
@@ -136,6 +148,7 @@
   "count": 65,
   "withExpl": 0,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/sbi-clerk-paper-3.json",
   "added": "2026-12-30"
  },
@@ -146,6 +159,7 @@
   "count": 73,
   "withExpl": 1,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/sbi-clerk-paper-1.json",
   "added": "2026-12-30"
  },
@@ -156,6 +170,7 @@
   "count": 50,
   "withExpl": 0,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/sbi-clerk-paper-5.json",
   "added": "2026-12-30"
  },
@@ -166,6 +181,7 @@
   "count": 75,
   "withExpl": 2,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/sbi-clerk-paper-2.json",
   "added": "2026-12-30"
  },
@@ -176,6 +192,7 @@
   "count": 56,
   "withExpl": 0,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/sbi-clerk-paper-4.json",
   "added": "2026-12-30"
  },
@@ -183,9 +200,10 @@
   "id": "september-2026-banking-financial-current-affairs-top-mcqs",
   "title": "September 2026 Banking & Financial Current Affairs Top Mcqs",
   "tag": "Banking & Financial CA",
-  "count": 48,
-  "withExpl": 48,
+  "count": 61,
+  "withExpl": 60,
   "withAi": 0,
+  "withOcr": 22,
   "file": "data/tests/september-2026-banking-financial-current-affairs-top-mcqs.json",
   "added": "2026-12-30"
  },
@@ -196,6 +214,7 @@
   "count": 191,
   "withExpl": 163,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/september-2026-one-shot-monthly-current-affairs-top-150-mcqs-series.json",
   "added": "2026-12-30"
  },
@@ -203,9 +222,10 @@
   "id": "september-current-affairs",
   "title": "September current affairs",
   "tag": "Monthly Current Affairs",
-  "count": 102,
-  "withExpl": 2,
+  "count": 103,
+  "withExpl": 0,
   "withAi": 0,
+  "withOcr": 0,
   "file": "data/tests/september-current-affairs.json",
   "added": "2026-12-30"
  }

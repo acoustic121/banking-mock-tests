@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .env
 tools/missing_explanations.json
+tools/.bin/
+tools/.cache/

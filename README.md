@@ -30,6 +30,7 @@ python3 -m http.server 8000     # then open http://localhost:8000
    This re-reads every PDF, rebuilds `data/`, commits and pushes. Needs `pip3 install pymupdf` once.
 3. Wait about a minute; the new tests appear on the site. Your history is kept (answers are stored per question).
 
+Slides whose text is baked into an image are read with the built-in macOS OCR (Mac only; the questions get an "OCR" chip in the app).
 The parser reads the answer from each slide (red/yellow highlight, tick mark, or answer letter) and the explanation from the slide(s) after it.
 Questions whose answer cannot be found are skipped and listed by `build_tests.py`.
 If a PDF has a wrong answer detected, add it to `tools/answer_overrides.json` (question text prefix -> correct letter) and run `./update.sh`.
