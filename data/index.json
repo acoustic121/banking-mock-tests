@@ -1,5 +1,27 @@
 [
  {
+  "id": "1-15-dec-2026",
+  "title": "1-15 DEC 2026",
+  "tag": "Current Affairs",
+  "count": 105,
+  "withExpl": 105,
+  "withAi": 105,
+  "withOcr": 0,
+  "file": "data/tests/1-15-dec-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "150-mcq-2",
+  "title": "150 mcq (2)",
+  "tag": "Current Affairs",
+  "count": 149,
+  "withExpl": 149,
+  "withAi": 124,
+  "withOcr": 0,
+  "file": "data/tests/150-mcq-2.json",
+  "added": "2026-12-30"
+ },
+ {
   "id": "appointments-mcqs",
   "title": "Appointments MCQs",
   "tag": "Static GK",
@@ -8,6 +30,17 @@
   "withAi": 75,
   "withOcr": 0,
   "file": "data/tests/appointments-mcqs.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "asian-games-2026",
+  "title": "ASIAN GAMES 2026",
+  "tag": "Current Affairs",
+  "count": 13,
+  "withExpl": 13,
+  "withAi": 13,
+  "withOcr": 0,
+  "file": "data/tests/asian-games-2026.json",
   "added": "2026-12-30"
  },
  {
@@ -27,9 +60,20 @@
   "tag": "Static GK",
   "count": 43,
   "withExpl": 43,
-  "withAi": 28,
+  "withAi": 31,
   "withOcr": 11,
   "file": "data/tests/awards-honors-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "banking-financial-current-affairs-apr-2026",
+  "title": "BANKING & FINANCIAL CURRENT AFFAIRS APR 2026",
+  "tag": "Banking & Financial CA",
+  "count": 67,
+  "withExpl": 67,
+  "withAi": 32,
+  "withOcr": 9,
+  "file": "data/tests/banking-financial-current-affairs-apr-2026.json",
   "added": "2026-12-30"
  },
  {
@@ -38,9 +82,75 @@
   "tag": "Banking & Financial CA",
   "count": 59,
   "withExpl": 59,
-  "withAi": 50,
+  "withAi": 51,
   "withOcr": 0,
   "file": "data/tests/banking-financial-current-affairs-july-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "banking-financial-current-affairs-june-2026",
+  "title": "BANKING & FINANCIAL CURRENT AFFAIRS JUNE 2026",
+  "tag": "Banking & Financial CA",
+  "count": 101,
+  "withExpl": 101,
+  "withAi": 90,
+  "withOcr": 18,
+  "file": "data/tests/banking-financial-current-affairs-june-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "banking-financial-current-affairs-may-2026",
+  "title": "BANKING & FINANCIAL CURRENT AFFAIRS MAY 2026",
+  "tag": "Banking & Financial CA",
+  "count": 72,
+  "withExpl": 72,
+  "withAi": 62,
+  "withOcr": 14,
+  "file": "data/tests/banking-financial-current-affairs-may-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "banking-current-affairs-sep-oct",
+  "title": "Banking Current Affairs Sep Oct",
+  "tag": "Banking & Financial CA",
+  "count": 83,
+  "withExpl": 83,
+  "withAi": 79,
+  "withOcr": 7,
+  "file": "data/tests/banking-current-affairs-sep-oct.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "banking-economy-current-affairs-aug-2026-final",
+  "title": "Banking Economy Current Affairs Aug 2026 Final",
+  "tag": "Banking & Financial CA",
+  "count": 54,
+  "withExpl": 54,
+  "withAi": 53,
+  "withOcr": 2,
+  "file": "data/tests/banking-economy-current-affairs-aug-2026-final.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "banking-in-news-2026-sbi",
+  "title": "BANKING IN NEWS 2026 SBI",
+  "tag": "Banking & Financial CA",
+  "count": 60,
+  "withExpl": 60,
+  "withAi": 56,
+  "withOcr": 7,
+  "file": "data/tests/banking-in-news-2026-sbi.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "banking-news-revision-2026",
+  "title": "BANKING NEWS REVISION 2026",
+  "tag": "Banking & Financial CA",
+  "count": 66,
+  "withExpl": 66,
+  "withAi": 66,
+  "withOcr": 0,
+  "file": "data/tests/banking-news-revision-2026.json",
   "added": "2026-12-30"
  },
  {
@@ -55,12 +165,133 @@
   "added": "2026-12-30"
  },
  {
+  "id": "ca-static-gk-2026",
+  "title": "CA + STATIC GK 2026",
+  "tag": "Static GK",
+  "count": 145,
+  "withExpl": 145,
+  "withAi": 126,
+  "withOcr": 9,
+  "file": "data/tests/ca-static-gk-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ca-quiz-1",
+  "title": "CA QUIZ - 1",
+  "tag": "CA Quiz",
+  "count": 40,
+  "withExpl": 40,
+  "withAi": 40,
+  "withOcr": 0,
+  "file": "data/tests/ca-quiz-1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ca-quiz-2",
+  "title": "CA QUIZ - 2",
+  "tag": "CA Quiz",
+  "count": 40,
+  "withExpl": 40,
+  "withAi": 39,
+  "withOcr": 0,
+  "file": "data/tests/ca-quiz-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ca-quiz-3",
+  "title": "CA QUIZ - 3",
+  "tag": "CA Quiz",
+  "count": 35,
+  "withExpl": 35,
+  "withAi": 35,
+  "withOcr": 0,
+  "file": "data/tests/ca-quiz-3.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ca-quiz-4",
+  "title": "CA QUIZ - 4",
+  "tag": "CA Quiz",
+  "count": 34,
+  "withExpl": 34,
+  "withAi": 34,
+  "withOcr": 0,
+  "file": "data/tests/ca-quiz-4.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ca-quiz-5",
+  "title": "CA QUIZ - 5",
+  "tag": "CA Quiz",
+  "count": 35,
+  "withExpl": 35,
+  "withAi": 35,
+  "withOcr": 0,
+  "file": "data/tests/ca-quiz-5.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ca-quiz-6",
+  "title": "CA QUIZ - 6",
+  "tag": "CA Quiz",
+  "count": 36,
+  "withExpl": 36,
+  "withAi": 36,
+  "withOcr": 0,
+  "file": "data/tests/ca-quiz-6.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ca-quiz-7",
+  "title": "CA QUIZ - 7",
+  "tag": "CA Quiz",
+  "count": 40,
+  "withExpl": 40,
+  "withAi": 38,
+  "withOcr": 0,
+  "file": "data/tests/ca-quiz-7.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ca-quiz-8",
+  "title": "CA QUIZ - 8",
+  "tag": "CA Quiz",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 42,
+  "withOcr": 0,
+  "file": "data/tests/ca-quiz-8.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ca-quiz-9",
+  "title": "CA QUIZ - 9",
+  "tag": "CA Quiz",
+  "count": 40,
+  "withExpl": 40,
+  "withAi": 37,
+  "withOcr": 0,
+  "file": "data/tests/ca-quiz-9.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "commonwealth-games-2026",
+  "title": "COMMONWEALTH GAMES 2026",
+  "tag": "Current Affairs",
+  "count": 25,
+  "withExpl": 25,
+  "withAi": 25,
+  "withOcr": 0,
+  "file": "data/tests/commonwealth-games-2026.json",
+  "added": "2026-12-30"
+ },
+ {
   "id": "digital-awareness-upi-rtgs-neft-ppi-imps-aeps-for-bank",
   "title": "DIGITAL AWARENESS UPI , RTGS , NEFT , PPI , IMPS, AEPS for BANK",
   "tag": "Digital Awareness",
   "count": 33,
   "withExpl": 33,
-  "withAi": 20,
+  "withAi": 21,
   "withOcr": 0,
   "file": "data/tests/digital-awareness-upi-rtgs-neft-ppi-imps-aeps-for-bank.json",
   "added": "2026-12-30"
@@ -71,9 +302,251 @@
   "tag": "Static GK",
   "count": 53,
   "withExpl": 53,
-  "withAi": 45,
+  "withAi": 50,
   "withOcr": 0,
   "file": "data/tests/exercise-2026-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "fifa-national-film-awards-2026-mcq",
+  "title": "FIFA, NATIONAL FILM AWARDS 2026 MCQ",
+  "tag": "National & International News",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 50,
+  "withOcr": 0,
+  "file": "data/tests/fifa-national-film-awards-2026-mcq.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-marathon-2026",
+  "title": "GA MARATHON 2026",
+  "tag": "GA Revision",
+  "count": 278,
+  "withExpl": 278,
+  "withAi": 276,
+  "withOcr": 0,
+  "file": "data/tests/ga-marathon-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-1",
+  "title": "GA REVISION - 1",
+  "tag": "GA Revision",
+  "count": 38,
+  "withExpl": 38,
+  "withAi": 38,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-10",
+  "title": "GA REVISION - 10",
+  "tag": "GA Revision",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 11,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-10.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-11",
+  "title": "GA REVISION - 11",
+  "tag": "GA Revision",
+  "count": 44,
+  "withExpl": 44,
+  "withAi": 3,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-11.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-12",
+  "title": "GA REVISION - 12",
+  "tag": "GA Revision",
+  "count": 49,
+  "withExpl": 49,
+  "withAi": 13,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-12.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-13",
+  "title": "GA REVISION - 13",
+  "tag": "GA Revision",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 28,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-13.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-14",
+  "title": "GA REVISION - 14",
+  "tag": "GA Revision",
+  "count": 38,
+  "withExpl": 38,
+  "withAi": 22,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-14.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-15",
+  "title": "GA REVISION - 15",
+  "tag": "GA Revision",
+  "count": 43,
+  "withExpl": 43,
+  "withAi": 24,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-15.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-16",
+  "title": "GA REVISION - 16",
+  "tag": "GA Revision",
+  "count": 49,
+  "withExpl": 49,
+  "withAi": 31,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-16.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-17",
+  "title": "GA REVISION - 17",
+  "tag": "GA Revision",
+  "count": 52,
+  "withExpl": 52,
+  "withAi": 44,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-17.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-18",
+  "title": "GA REVISION - 18",
+  "tag": "GA Revision",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 38,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-18.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-2",
+  "title": "GA REVISION - 2",
+  "tag": "GA Revision",
+  "count": 45,
+  "withExpl": 45,
+  "withAi": 43,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-3",
+  "title": "GA REVISION - 3",
+  "tag": "GA Revision",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 45,
+  "withOcr": 1,
+  "file": "data/tests/ga-revision-3.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-5",
+  "title": "GA REVISION - 5",
+  "tag": "GA Revision",
+  "count": 52,
+  "withExpl": 52,
+  "withAi": 52,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-5.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-6",
+  "title": "GA REVISION - 6",
+  "tag": "GA Revision",
+  "count": 66,
+  "withExpl": 66,
+  "withAi": 51,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-6.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-7",
+  "title": "GA REVISION - 7",
+  "tag": "GA Revision",
+  "count": 45,
+  "withExpl": 45,
+  "withAi": 44,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-7.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-8",
+  "title": "GA REVISION - 8",
+  "tag": "GA Revision",
+  "count": 44,
+  "withExpl": 44,
+  "withAi": 42,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-8.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-9",
+  "title": "GA REVISION - 9",
+  "tag": "GA Revision",
+  "count": 52,
+  "withExpl": 52,
+  "withAi": 52,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-9.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-22",
+  "title": "GA REVISION -22",
+  "tag": "GA Revision",
+  "count": 43,
+  "withExpl": 43,
+  "withAi": 43,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-22.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-24",
+  "title": "GA REVISION -24",
+  "tag": "GA Revision",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 46,
+  "withOcr": 2,
+  "file": "data/tests/ga-revision-24.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ga-revision-4",
+  "title": "GA REVISION -4",
+  "tag": "GA Revision",
+  "count": 49,
+  "withExpl": 49,
+  "withAi": 49,
+  "withOcr": 0,
+  "file": "data/tests/ga-revision-4.json",
   "added": "2026-12-30"
  },
  {
@@ -88,14 +561,14 @@
   "added": "2026-12-30"
  },
  {
-  "id": "government-schemes-may-oct-2",
+  "id": "government-schemes-may-oct-2-2",
   "title": "Government Schemes May-Oct (2)",
   "tag": "Static GK",
-  "count": 63,
-  "withExpl": 63,
-  "withAi": 2,
+  "count": 62,
+  "withExpl": 62,
+  "withAi": 3,
   "withOcr": 1,
-  "file": "data/tests/government-schemes-may-oct-2.json",
+  "file": "data/tests/government-schemes-may-oct-2-2.json",
   "added": "2026-12-30"
  },
  {
@@ -104,9 +577,31 @@
   "tag": "Static GK",
   "count": 27,
   "withExpl": 27,
-  "withAi": 10,
+  "withAi": 15,
   "withOcr": 11,
   "file": "data/tests/government-schemes-may-oct-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "govt-scheme-2",
+  "title": "GOVT SCHEME - 2",
+  "tag": "Govt Schemes",
+  "count": 76,
+  "withExpl": 76,
+  "withAi": 36,
+  "withOcr": 1,
+  "file": "data/tests/govt-scheme-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "govt-schemes",
+  "title": "GOVT SCHEMES",
+  "tag": "Govt Schemes",
+  "count": 64,
+  "withExpl": 64,
+  "withAi": 59,
+  "withOcr": 7,
+  "file": "data/tests/govt-schemes.json",
   "added": "2026-12-30"
  },
  {
@@ -121,14 +616,113 @@
   "added": "2026-12-30"
  },
  {
+  "id": "govt-schemes-2026-mains",
+  "title": "GOVT SCHEMES 2026 mains",
+  "tag": "Govt Schemes",
+  "count": 67,
+  "withExpl": 67,
+  "withAi": 65,
+  "withOcr": 1,
+  "file": "data/tests/govt-schemes-2026-mains.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ibps-clerk-1",
+  "title": "IBPS CLERK - 1",
+  "tag": "IBPS Clerk",
+  "count": 96,
+  "withExpl": 96,
+  "withAi": 25,
+  "withOcr": 0,
+  "file": "data/tests/ibps-clerk-1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ibps-clerk-3",
+  "title": "IBPS CLERK -3",
+  "tag": "IBPS Clerk",
+  "count": 62,
+  "withExpl": 62,
+  "withAi": 0,
+  "withOcr": 0,
+  "file": "data/tests/ibps-clerk-3.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ibps-clerk-2026",
+  "title": "IBPS CLERK 2026",
+  "tag": "IBPS Clerk",
+  "count": 74,
+  "withExpl": 74,
+  "withAi": 37,
+  "withOcr": 0,
+  "file": "data/tests/ibps-clerk-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ibps-clerk-ca-1",
+  "title": "IBPS CLERK CA -1",
+  "tag": "IBPS Clerk",
+  "count": 48,
+  "withExpl": 48,
+  "withAi": 47,
+  "withOcr": 1,
+  "file": "data/tests/ibps-clerk-ca-1.json",
+  "added": "2026-12-30"
+ },
+ {
   "id": "ibps-clerk-final",
   "title": "ibps clerk final",
   "tag": "General",
   "count": 133,
   "withExpl": 133,
-  "withAi": 101,
+  "withAi": 106,
   "withOcr": 12,
   "file": "data/tests/ibps-clerk-final.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ibps-clerk-2",
+  "title": "IBPS CLERK-2",
+  "tag": "IBPS Clerk",
+  "count": 84,
+  "withExpl": 84,
+  "withAi": 0,
+  "withOcr": 1,
+  "file": "data/tests/ibps-clerk-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ibps-po-1",
+  "title": "IBPS PO - 1",
+  "tag": "IBPS PO",
+  "count": 71,
+  "withExpl": 71,
+  "withAi": 71,
+  "withOcr": 0,
+  "file": "data/tests/ibps-po-1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ibps-po-3",
+  "title": "IBPS PO - 3",
+  "tag": "IBPS PO",
+  "count": 75,
+  "withExpl": 75,
+  "withAi": 74,
+  "withOcr": 0,
+  "file": "data/tests/ibps-po-3.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ibps-po-4",
+  "title": "IBPS PO - 4",
+  "tag": "IBPS PO",
+  "count": 67,
+  "withExpl": 67,
+  "withAi": 67,
+  "withOcr": 0,
+  "file": "data/tests/ibps-po-4.json",
   "added": "2026-12-30"
  },
  {
@@ -154,12 +748,56 @@
   "added": "2026-12-30"
  },
  {
+  "id": "last-3-month-banking-ca-2026",
+  "title": "LAST 3 MONTH BANKING CA 2026",
+  "tag": "Banking & Financial CA",
+  "count": 198,
+  "withExpl": 198,
+  "withAi": 167,
+  "withOcr": 0,
+  "file": "data/tests/last-3-month-banking-ca-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "last-4-month-ca-revision-2026",
+  "title": "LAST 4 MONTH CA REVISION 2026",
+  "tag": "Current Affairs",
+  "count": 196,
+  "withExpl": 196,
+  "withAi": 184,
+  "withOcr": 0,
+  "file": "data/tests/last-4-month-ca-revision-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "last-4-month-ca-revision-ibps-po",
+  "title": "LAST 4 MONTH CA REVISION IBPS PO",
+  "tag": "IBPS PO",
+  "count": 210,
+  "withExpl": 210,
+  "withAi": 202,
+  "withOcr": 0,
+  "file": "data/tests/last-4-month-ca-revision-ibps-po.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "military-excercise-2026",
+  "title": "MILITARY EXCERCISE 2026",
+  "tag": "Current Affairs",
+  "count": 88,
+  "withExpl": 88,
+  "withAi": 38,
+  "withOcr": 0,
+  "file": "data/tests/military-excercise-2026.json",
+  "added": "2026-12-30"
+ },
+ {
   "id": "monthly-ca-aug-2026-priya-mam-testbook",
   "title": "MONTHLY CA AUG 2026 priya mam testbook",
   "tag": "Monthly Current Affairs",
   "count": 105,
   "withExpl": 105,
-  "withAi": 102,
+  "withAi": 103,
   "withOcr": 0,
   "file": "data/tests/monthly-ca-aug-2026-priya-mam-testbook.json",
   "added": "2026-12-30"
@@ -173,6 +811,105 @@
   "withAi": 102,
   "withOcr": 0,
   "file": "data/tests/monthly-ca-nov-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "nationa-international-news-1",
+  "title": "NATIONA , INTERNATIONAL NEWS - 1",
+  "tag": "National & International News",
+  "count": 116,
+  "withExpl": 116,
+  "withAi": 116,
+  "withOcr": 0,
+  "file": "data/tests/nationa-international-news-1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "national-international-news-5-2026",
+  "title": "NATIONAL , INTERNATIONAL NEWS - 5 , 2026",
+  "tag": "National & International News",
+  "count": 54,
+  "withExpl": 54,
+  "withAi": 54,
+  "withOcr": 0,
+  "file": "data/tests/national-international-news-5-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "national-international-news-2026-3",
+  "title": "NATIONAL , INTERNATIONAL NEWS 2026 - 3",
+  "tag": "National & International News",
+  "count": 64,
+  "withExpl": 64,
+  "withAi": 64,
+  "withOcr": 0,
+  "file": "data/tests/national-international-news-2026-3.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "national-news-2026",
+  "title": "National News 2026",
+  "tag": "National & International News",
+  "count": 60,
+  "withExpl": 60,
+  "withAi": 46,
+  "withOcr": 0,
+  "file": "data/tests/national-news-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "national-news-nov-dec-2026-2",
+  "title": "National News Nov-Dec 2026 (2)",
+  "tag": "National & International News",
+  "count": 49,
+  "withExpl": 49,
+  "withAi": 46,
+  "withOcr": 0,
+  "file": "data/tests/national-news-nov-dec-2026-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "national-international-news-2",
+  "title": "NATIONAL, INTERNATIONAL NEWS - 2",
+  "tag": "National & International News",
+  "count": 61,
+  "withExpl": 61,
+  "withAi": 61,
+  "withOcr": 0,
+  "file": "data/tests/national-international-news-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "national-international-news-4",
+  "title": "NATIONAL, INTERNATIONAL NEWS -4",
+  "tag": "National & International News",
+  "count": 63,
+  "withExpl": 63,
+  "withAi": 63,
+  "withOcr": 0,
+  "file": "data/tests/national-international-news-4.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "national-international-news-2026-6",
+  "title": "NATIONAL,INTERNATIONAL NEWS 2026- 6",
+  "tag": "National & International News",
+  "count": 73,
+  "withExpl": 73,
+  "withAi": 73,
+  "withOcr": 1,
+  "file": "data/tests/national-international-news-2026-6.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "nicl-oa-2026",
+  "title": "NICL OA 2026",
+  "tag": "Insurance / Other Exams",
+  "count": 120,
+  "withExpl": 120,
+  "withAi": 100,
+  "withOcr": 3,
+  "file": "data/tests/nicl-oa-2026.json",
   "added": "2026-12-30"
  },
  {
@@ -203,9 +940,75 @@
   "tag": "Monthly Current Affairs",
   "count": 137,
   "withExpl": 137,
-  "withAi": 8,
+  "withAi": 10,
   "withOcr": 1,
   "file": "data/tests/october-2026-top-150-mcqs-monthly-current-affairs-mcqs-one-shot.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ranks-indexes-2026-3",
+  "title": "RANKS & INDEXES 2026 (3)",
+  "tag": "Current Affairs",
+  "count": 57,
+  "withExpl": 57,
+  "withAi": 57,
+  "withOcr": 0,
+  "file": "data/tests/ranks-indexes-2026-3.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "ranks-and-reports-current-affairs",
+  "title": "Ranks and Reports Current Affairs",
+  "tag": "Current Affairs",
+  "count": 63,
+  "withExpl": 63,
+  "withAi": 36,
+  "withOcr": 0,
+  "file": "data/tests/ranks-and-reports-current-affairs.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rbi-circular-100-mcq",
+  "title": "RBI CIRCULAR 100 MCQ",
+  "tag": "Banking & Financial CA",
+  "count": 99,
+  "withExpl": 99,
+  "withAi": 98,
+  "withOcr": 0,
+  "file": "data/tests/rbi-circular-100-mcq.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-1000-mcq-part-2",
+  "title": "RRB 1000 MCQ PART - 2",
+  "tag": "RRB Clerk",
+  "count": 49,
+  "withExpl": 49,
+  "withAi": 4,
+  "withOcr": 1,
+  "file": "data/tests/rrb-1000-mcq-part-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-1000-mcq-part-3",
+  "title": "RRB 1000 MCQ PART - 3",
+  "tag": "RRB Clerk",
+  "count": 46,
+  "withExpl": 46,
+  "withAi": 2,
+  "withOcr": 0,
+  "file": "data/tests/rrb-1000-mcq-part-3.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-1000-mcq-part-1",
+  "title": "RRB 1000 MCQ PART -1",
+  "tag": "RRB Clerk",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 0,
+  "withOcr": 0,
+  "file": "data/tests/rrb-1000-mcq-part-1.json",
   "added": "2026-12-30"
  },
  {
@@ -228,6 +1031,149 @@
   "withAi": 0,
   "withOcr": 1,
   "file": "data/tests/rrb-clerk-static-1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-10",
+  "title": "RRB PO - 10",
+  "tag": "RRB PO",
+  "count": 79,
+  "withExpl": 79,
+  "withAi": 32,
+  "withOcr": 0,
+  "file": "data/tests/rrb-po-10.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-6",
+  "title": "RRB PO - 6",
+  "tag": "RRB PO",
+  "count": 125,
+  "withExpl": 125,
+  "withAi": 67,
+  "withOcr": 0,
+  "file": "data/tests/rrb-po-6.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-7",
+  "title": "RRB PO - 7",
+  "tag": "RRB PO",
+  "count": 102,
+  "withExpl": 102,
+  "withAi": 48,
+  "withOcr": 1,
+  "file": "data/tests/rrb-po-7.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-8",
+  "title": "RRB PO - 8",
+  "tag": "RRB PO",
+  "count": 62,
+  "withExpl": 62,
+  "withAi": 26,
+  "withOcr": 0,
+  "file": "data/tests/rrb-po-8.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-9",
+  "title": "RRB PO - 9",
+  "tag": "RRB PO",
+  "count": 82,
+  "withExpl": 82,
+  "withAi": 19,
+  "withOcr": 0,
+  "file": "data/tests/rrb-po-9.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-3",
+  "title": "RRB PO -3",
+  "tag": "RRB PO",
+  "count": 97,
+  "withExpl": 97,
+  "withAi": 23,
+  "withOcr": 0,
+  "file": "data/tests/rrb-po-3.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-4",
+  "title": "RRB PO -4",
+  "tag": "RRB PO",
+  "count": 85,
+  "withExpl": 85,
+  "withAi": 54,
+  "withOcr": 1,
+  "file": "data/tests/rrb-po-4.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-final-revision",
+  "title": "RRB PO FINAL REVISION",
+  "tag": "RRB PO",
+  "count": 101,
+  "withExpl": 101,
+  "withAi": 101,
+  "withOcr": 0,
+  "file": "data/tests/rrb-po-final-revision.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-1",
+  "title": "RRB PO-1",
+  "tag": "RRB PO",
+  "count": 79,
+  "withExpl": 79,
+  "withAi": 32,
+  "withOcr": 4,
+  "file": "data/tests/rrb-po-1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-2",
+  "title": "RRB PO-2",
+  "tag": "RRB PO",
+  "count": 85,
+  "withExpl": 85,
+  "withAi": 29,
+  "withOcr": 5,
+  "file": "data/tests/rrb-po-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-5",
+  "title": "RRB PO-5",
+  "tag": "RRB PO",
+  "count": 80,
+  "withExpl": 80,
+  "withAi": 23,
+  "withOcr": 0,
+  "file": "data/tests/rrb-po-5.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-po-6-2",
+  "title": "RRB PO-6",
+  "tag": "RRB PO",
+  "count": 117,
+  "withExpl": 117,
+  "withAi": 24,
+  "withOcr": 0,
+  "file": "data/tests/rrb-po-6-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "sbi-clerk-marathon-4-hr",
+  "title": "SBI CLERK MARATHON 4 HR",
+  "tag": "SBI Clerk",
+  "count": 294,
+  "withExpl": 294,
+  "withAi": 291,
+  "withOcr": 3,
+  "file": "data/tests/sbi-clerk-marathon-4-hr.json",
   "added": "2026-12-30"
  },
  {
@@ -286,6 +1232,17 @@
   "added": "2026-12-30"
  },
  {
+  "id": "sbi-marathon-2",
+  "title": "SBI MARATHON -2",
+  "tag": "SBI Clerk",
+  "count": 281,
+  "withExpl": 281,
+  "withAi": 281,
+  "withOcr": 0,
+  "file": "data/tests/sbi-marathon-2.json",
+  "added": "2026-12-30"
+ },
+ {
   "id": "september-2026-banking-financial-current-affairs-top-mcqs",
   "title": "September 2026 Banking & Financial Current Affairs Top Mcqs",
   "tag": "Banking & Financial CA",
@@ -302,7 +1259,7 @@
   "tag": "Monthly Current Affairs",
   "count": 191,
   "withExpl": 191,
-  "withAi": 28,
+  "withAi": 32,
   "withOcr": 0,
   "file": "data/tests/september-2026-one-shot-monthly-current-affairs-top-150-mcqs-series.json",
   "added": "2026-12-30"
@@ -324,9 +1281,119 @@
   "tag": "Static GK",
   "count": 50,
   "withExpl": 50,
-  "withAi": 36,
+  "withAi": 39,
   "withOcr": 5,
   "file": "data/tests/sports-2026-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "static-ca-1",
+  "title": "STATIC CA -1",
+  "tag": "Static GK",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 42,
+  "withOcr": 5,
+  "file": "data/tests/static-ca-1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "static-ca-2",
+  "title": "STATIC CA -2",
+  "tag": "Static GK",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 46,
+  "withOcr": 2,
+  "file": "data/tests/static-ca-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "static-ca-3",
+  "title": "STATIC CA- 3",
+  "tag": "Static GK",
+  "count": 56,
+  "withExpl": 56,
+  "withAi": 56,
+  "withOcr": 0,
+  "file": "data/tests/static-ca-3.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "static-ca-5",
+  "title": "STATIC CA- 5",
+  "tag": "Static GK",
+  "count": 101,
+  "withExpl": 101,
+  "withAi": 95,
+  "withOcr": 6,
+  "file": "data/tests/static-ca-5.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "static-gk-bank",
+  "title": "STATIC GK BANK",
+  "tag": "Static GK",
+  "count": 107,
+  "withExpl": 107,
+  "withAi": 103,
+  "withOcr": 0,
+  "file": "data/tests/static-gk-bank.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "static-gk-part1",
+  "title": "Static GK Part1",
+  "tag": "Static GK",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 0,
+  "withOcr": 0,
+  "file": "data/tests/static-gk-part1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "static-gk-part2",
+  "title": "Static GK Part2",
+  "tag": "Static GK",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 0,
+  "withOcr": 0,
+  "file": "data/tests/static-gk-part2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "static-gk-po",
+  "title": "STATIC GK PO",
+  "tag": "Static GK",
+  "count": 66,
+  "withExpl": 66,
+  "withAi": 63,
+  "withOcr": 1,
+  "file": "data/tests/static-gk-po.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "static-gk-rrb",
+  "title": "STATIC GK RRB",
+  "tag": "Static GK",
+  "count": 118,
+  "withExpl": 118,
+  "withAi": 107,
+  "withOcr": 6,
+  "file": "data/tests/static-gk-rrb.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "static-gk-rrb-po",
+  "title": "STATIC GK RRB PO",
+  "tag": "RRB PO",
+  "count": 63,
+  "withExpl": 63,
+  "withAi": 24,
+  "withOcr": 0,
+  "file": "data/tests/static-gk-rrb-po.json",
   "added": "2026-12-30"
  },
  {
@@ -341,12 +1408,23 @@
   "added": "2026-12-30"
  },
  {
+  "id": "summits-and-conferences",
+  "title": "Summits and Conferences",
+  "tag": "Current Affairs",
+  "count": 45,
+  "withExpl": 45,
+  "withAi": 26,
+  "withOcr": 0,
+  "file": "data/tests/summits-and-conferences.json",
+  "added": "2026-12-30"
+ },
+ {
   "id": "tiger-reserves-abhyas-21-175",
   "title": "tiger reserves abhyas 21[175]",
   "tag": "Static GK",
   "count": 22,
   "withExpl": 22,
-  "withAi": 21,
+  "withAi": 22,
   "withOcr": 0,
   "file": "data/tests/tiger-reserves-abhyas-21-175.json",
   "added": "2026-12-30"

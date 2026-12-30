@@ -54,6 +54,20 @@ and the build says so.
 - Known limit: if a slide marks the answer only by hand-writing (a pen tick), the answer cannot be read and the question is skipped.
   If the printed red answer and a pen note disagree, the printed one is used.
 
+## Folders, duplicates and clean-up (added with the "current affairs" folder)
+- PDFs are found recursively. A sub-folder becomes the test's type (`Static GK`); the big `current affairs` folder is split by exam/kind
+  (IBPS PO, RRB PO, GA Revision, CA Quiz, ...) in `tag_in_folder()` in `tools/build_tests.py`.
+- The same PDF saved twice under different names (identical bytes, e.g. `x (1).pdf`) becomes ONE test; the build says which copy it skipped.
+- Two different PDFs whose names give the same id (e.g. `RRB PO-6` and `RRB PO - 6`) get ids `...` and `...-2`; the already published one keeps its id.
+- Text clean-up done by the build: channel watermarks (`@PriyaMaam_Testbook`, `JOIN DAILY ...`, `QID: ...`), `Q.` labels, `X / X` bilingual duplicates,
+  English leftovers of the Hindi line after the `?`, "Explanation" labels, explanation text that is only a fragment or belongs to the next slide.
+  When one of those is dropped the question gets an AI explanation instead.
+- A question whose text was cleaned up later keeps its old id (matched by text + answer) so attempt history is not lost. **After any change to the
+  parser, compare against the published data: no question may disappear and no answer may change** (see the regression check idea: load the old
+  `data/tests/*.json` from git and compare ids and answer indexes).
+- When writing AI explanations by hand/agent, the marked answer in the PDF is authoritative: an agent that "knows better" must not rewrite it.
+  Check the first bullet of each explanation mentions the marked option (writers contradicted the key in 9 of ~3,800 cases).
+
 ## What the parser expects (slide-style PDFs)
 Each question is a slide with the options A-E, followed by a second slide (or the same slide) where the right answer is marked:
 text colour change (red / yellow), a tick mark, a lone answer letter, or an option highlighted by a coloured box.

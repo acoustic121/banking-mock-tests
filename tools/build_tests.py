@@ -296,6 +296,10 @@ def cut_hi(t):
     """English-only text from a bilingual string (Hindi may come before or after a ' / ' separator)."""
     t = re.sub(r'\s+', ' ', t).strip()
     if not DEV.search(t):
+        # bilingual line whose Hindi half is only digits/Latin ("91 / 91", "IFSCA / IFSCA"): keep one copy
+        m = re.fullmatch(r'(.+?)\s+/\s+(.+)', t) or re.fullmatch(r'(.+?)/(.+)', t)
+        if m and norm(m.group(1)) and norm(m.group(1)) == norm(m.group(2)):
+            return tidy(m.group(1))
         return tidy(t)
     segs = [x.strip() for x in re.split(r'\s*/\s+|\s+/\s*', t)]
     clean = [x for x in segs if x and not DEV.search(x)]
@@ -315,6 +319,51 @@ def cut_hi(t):
 
 def norm(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
+# channel watermarks and labels that some PDFs print on the slides
+WM = re.compile(r'@[A-Za-z][\w]*|QID\s*:\s*\w+|JOIN\s+DAILY\s*@?\s*\d+\s*(?:AM|PM)?(?:\s*&\s*\d+\s*(?:AM|PM)?)?', re.I)
+STOP_EXPL = re.compile(r'^\s*(QUESTION\s+OF\s+THE\s+DAY|QID\s*:|JOIN\s+DAILY|Q\s*[\.\-\u2013:]\s*\S)', re.I)
+
+
+def scrub_q(t):
+    """question text without watermark, the 'Q.' label and stray single letters"""
+    t = WM.sub(' ', t)
+    t = re.sub(r'\s+', ' ', t).strip()
+    t = re.sub(r'^(Q\s*\.?\s*\d*\s*[\.\):\-\u2013]|Q\s+(?=[A-Z])|\d{1,3}\s*[\.\)])\s*', '', t)
+    t = re.sub(r'\s+Q$', '', t)
+    # a few words after the question mark are leftovers of the Hindi line (an acronym, a year): drop them
+    m = re.search(r'\?', t)
+    if m:
+        rest = t[m.end():].strip()
+        if rest and len(rest) <= 40 and '?' not in rest and rest[0] not in '([' and not re.match(r'(?i)(statement|choose|select|options?|a\)|note)', rest):
+            t = t[:m.end()]
+    return t.strip()
+
+
+def scrub_expl(t):
+    """explanation paragraph without watermark / 'Explanation' label; '' if it is not an explanation"""
+    t = WM.sub(' ', t)
+    t = re.sub(r'\s+', ' ', t).strip()
+    t = re.sub(r'^(Explanation|Answer)\s*[:\-\u2013]?\s*', '', t, flags=re.I).strip()
+    if STOP_EXPL.match(t):
+        return ''
+    if t.endswith('?') and len(t) > 25:      # a question from the next slide, not an explanation
+        return ''
+    return t
+
+
+def useful_expl(items, q, opts):
+    """False for explanation text that is only a heading/fragment or has nothing to do with the question"""
+    txt = ' '.join(items).strip()
+    if len(txt) < 30:
+        return False
+    stop = set('which what following with from that this were have been bank india indian under about their after during'.split())
+    toks = lambda x: {w for w in re.findall(r'[a-z0-9]+', x.lower().replace(',', '')) if len(w) > 3 or w.isdigit()} - stop
+    if toks(txt) & (toks(q) | toks(' '.join(opts))):
+        return True
+    # no word in common with the question: keep only if it reads like a full explanation
+    return len(txt) >= 160 and txt[:1].isupper()
 
 
 def qsame(a, b):
@@ -357,8 +406,16 @@ def parse_page(page, gappy=False):
     if len(seq) < need:
         return None
     first = seq[0][0]
-    qtext = cut_hi(" ".join(l["t"] for l in L[:first]))
-    qtext = re.sub(r'^\s*(Q\s*\.?\s*\d*\s*[\.\):]|\d{1,3}\s*[\.\)])\s*', '', qtext)
+    qlines = [l["t"] for l in L[:first]]
+    # English line(s) followed by a separate Hindi line: stop at the Hindi line, so its Latin leftovers
+    # (a year or a number written inside the Hindi sentence) do not end up after the English question
+    for n, t in enumerate(qlines):
+        if n and DEV.search(t) and not re.search(r'\s/\s|\s/$|^/', t) and not any(DEV.search(x) for x in qlines[:n]):
+            qlines = qlines[:n]
+            break
+    qtext = cut_hi(" ".join(qlines))
+    qtext = re.sub(r'(?<=[?:])\s+\d[\d,\.]{0,5}$', '', qtext)
+    qtext = scrub_q(qtext)
     opts = []
     consumed = set()
     for n, (i, k, rest) in enumerate(seq):
@@ -529,7 +586,10 @@ def explanation(doc, idxs):
     out = []
     for p, was_ocr in zip(paras, ocr_only):
         s = tidy(" ".join(p))
+        if STOP_EXPL.match(s):
+            break                      # what follows belongs to the next question / an ad, not to this explanation
         s = re.sub(r'^[•●▪◦\-–—*]\s*', '', s)
+        s = scrub_expl(s)
         # text read by OCR must look like a sentence/bullet; infographic fragments ("35 lakh v") are dropped
         if was_ocr and not (len(s.split()) >= 3 and s[-1:] in '.!?:'):
             continue
@@ -595,7 +655,8 @@ def parse_pdf(path):
     for q in qs:
         tl=q.pop("tail")
         ex_pages = list(q["ex"])
-        q["e"] = ([tidy(" ".join(tl))] if tl else []) + explanation(doc, q.pop("ex"))
+        tl = [x for x in (scrub_expl(tidy(" ".join(tl))),) if x] if tl else []
+        q["e"] = tl + explanation(doc, q.pop("ex"))
         if q["e"] and not q["ocr"]:
             q["ocr"] = any(l.get("ocr") and not l.get("weak") and not JUNK.search(l["t"])
                            for k in ex_pages for l in page_lines(doc[k])[0])
@@ -628,6 +689,22 @@ def tag_of(title):
     if 'banking' in t: return 'Banking & Financial CA'
     if 'current affairs' in t or 'monthly' in t or 'cal' in t.split(): return 'Monthly Current Affairs'
     return 'General'
+
+
+def tag_in_folder(sub, title):
+    """type label for PDFs in a sub-folder: the folder name, but the big 'current affairs' folder is split by exam / kind"""
+    if sub.lower() != 'current affairs':
+        return sub.title().replace('Gk', 'GK')
+    t = title.lower()
+    rules = [('ibps clerk', 'IBPS Clerk'), ('ibps po', 'IBPS PO'), ('rrb po', 'RRB PO'), ('rrb clerk', 'RRB Clerk'), ('rrb 1000', 'RRB Clerk'),
+             ('sbi clerk', 'SBI Clerk'), ('sbi po', 'SBI PO'), ('sbi marathon', 'SBI Clerk'), ('sbi', 'Banking & Financial CA'),
+             ('ga revision', 'GA Revision'), ('ga marathon', 'GA Revision'), ('ca quiz', 'CA Quiz'), ('static', 'Static GK'),
+             ('scheme', 'Govt Schemes'), ('national', 'National & International News'), ('banking', 'Banking & Financial CA'),
+             ('nicl', 'Insurance / Other Exams'), ('rbi', 'Banking & Financial CA')]
+    for k, v in rules:
+        if k in t:
+            return v
+    return 'Current Affairs'
 
 
 def qid(q):
@@ -679,11 +756,35 @@ def main():
     overrides = load_overrides()
     built = []
     print(f"Reading PDFs from: {a.src}\n")
-    for f in sorted(glob.glob(os.path.join(a.src, '**', '*.pdf'), recursive=True)):
+    files = sorted(glob.glob(os.path.join(a.src, '**', '*.pdf'), recursive=True))
+    # the same PDF saved twice under different names (e.g. "x (1).pdf") must not become two tests:
+    # keep the copy that is already a published test, otherwise the first one
+    by_hash = collections.defaultdict(list)
+    for f in files:
+        h = hashlib.sha1()
+        with open(f, 'rb') as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b''):
+                h.update(chunk)
+        by_hash[h.hexdigest()].append(f)
+    drop = set()
+    for group in by_hash.values():
+        if len(group) > 1:
+            keep = next((g for g in group if slug(os.path.basename(g)) in old), group[0])
+            for g in group:
+                if g != keep:
+                    drop.add(g)
+                    print(f"{title_of(os.path.basename(g))[:62]:62} skipped: identical to '{os.path.basename(keep)}'")
+    for f in files:
+        if f in drop:
+            continue
         name = os.path.basename(f)
         sub = os.path.relpath(os.path.dirname(f), a.src)
-        folder_tag = None if sub == '.' else ('Static GK' if sub.lower() == 'static gk' else sub.title())   # PDFs in a sub-folder (e.g. 'static gk') get that folder as their type
-        qs, doc = parse_pdf(f)
+        folder_tag = None if sub == '.' else tag_in_folder(sub, title_of(name))   # PDFs in a sub-folder (e.g. 'static gk') get that folder as their type
+        try:
+            qs, doc = parse_pdf(f)
+        except Exception as e:          # one unreadable PDF must not stop the whole build
+            print(f"{title_of(name)[:62]:62} skipped: could not be read ({type(e).__name__}: {e})")
+            continue
         seen = set(); rows = []; dropped = collections.Counter()
         for q in qs:
             for prefix, letter in overrides.get(slug(name), {}).items():
@@ -705,10 +806,34 @@ def main():
             for prefix, letter in overrides.get(slug(name), {}).items():
                 if q['q'].lower().startswith(prefix.lower()) and 0 <= ord(letter) - 65 < len(q['o']):
                     ai = ord(letter) - 65
-            row = dict(id=qid(q['q']), q=q['q'], o=q['o'], a=ai, e=clean_expl(q['e']))
+            q['o'] = [re.sub(r'^\(?%s\s*[\)\.]\s+' % chr(65 + k), '', o) if k else o for k, o in enumerate(q['o'])]
+            ex = clean_expl(q['e'])
+            if not useful_expl(ex, q['q'], q['o']):
+                ex = []                   # fragment / unrelated text: an AI explanation is used instead
+            row = dict(id=qid(q['q']), q=q['q'], o=q['o'], a=ai, e=ex)
             if q.get('ocr'):
                 row['ocr'] = 1      # text was read from an image (OCR): numbers may need a check
             rows.append(row)
+        # a question whose text was cleaned up since it was first published keeps its old id (so attempt history still matches)
+        op = os.path.join(out, 'tests', slug(name) + '.json')
+        if os.path.exists(op) and old.get(slug(name), {}).get('title', title_of(name)) == title_of(name):
+            oldq = json.load(open(op, encoding='utf-8'))['questions']
+            used = set()
+            for r in rows:
+                nq = norm(r['q'])
+                na = norm(r['o'][r['a']])
+                hit = []
+                for oq in oldq:
+                    oqn = norm(oq['q'])
+                    if oq['id'] == r['id']:
+                        hit = [oq]; break
+                    if len(nq) >= 20 and len(oqn) >= 20 and (nq in oqn or oqn in nq):
+                        oa = norm(oq['o'][oq['a']]) if oq['a'] < len(oq['o']) else ''
+                        if oa and na and (oa in na or na in oa):
+                            hit.append(oq)
+                if len(hit) == 1 and hit[0]['id'] not in used:
+                    r['id'] = hit[0]['id']
+                    used.add(r['id'])
         # two different questions can share a hash only if text is identical; make ids unique anyway
         ids = collections.Counter(r['id'] for r in rows)
         for r in rows:
@@ -722,6 +847,20 @@ def main():
         pdf_expl = sum(1 for r in rows if r['e'])
         extra = f"  (skipped: {dict(dropped)})" if dropped else ''
         print(f"{title[:62]:62} {len(rows):4} questions, {pdf_expl:4} explained in PDF{extra}")
+
+    # two different PDFs can give the same id (e.g. "RRB PO-6" and "RRB PO - 6"): the one already published keeps it, the others get -2, -3 ...
+    groups = collections.defaultdict(list)
+    for b in built:
+        groups[b['tid']].append(b)
+    for tid, g in groups.items():
+        if len(g) > 1:
+            owner = next((b for b in g if old.get(tid, {}).get('title') == b['title']), g[0])
+            n = 1
+            for b in g:
+                if b is not owner:
+                    n += 1
+                    b['tid'] = f"{tid}-{n}"
+                    print(f"note: '{b['title']}' has the same name as another PDF; its test id is {b['tid']}")
 
     if a.list_missing:
         cache = {}
