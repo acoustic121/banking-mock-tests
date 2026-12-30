@@ -1,14 +1,12 @@
-// Paste your Firebase web-app config here to turn on Google sign-in + cross-device sync.
-// (Firebase console -> Project settings -> Your apps -> Web app -> "firebaseConfig".)
-// Leave apiKey empty and the app still works fully, saving history in this browser only.
-//
-// These values are NOT secret - they only identify your project. Your data is protected
+// Firebase web-app config for Google sign-in + cross-device sync.
+// These values are NOT secret - they only identify the project. Data is protected
 // by the Firestore rules in firestore.rules (each user can only read/write their own data).
+// Leave apiKey empty to run without sync (history then stays in the browser only).
 export const firebaseConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: '',
+  apiKey: 'AIzaSyApcII_hyM0Ibm7vdu_dJ5iAxZItaLFMVI',
+  authDomain: 'bankprep-78dec.firebaseapp.com',
+  projectId: 'bankprep-78dec',
+  storageBucket: 'bankprep-78dec.firebasestorage.app',
+  messagingSenderId: '661190880562',
+  appId: '1:661190880562:web:db2932d3ae6bc5e15fbb2b',
 };
