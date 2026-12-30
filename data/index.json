@@ -1,0 +1,182 @@
+[
+ {
+  "id": "august-2026-banking-financial-current-affairs-mcqs",
+  "title": "August 2026 Banking & Financial Current Affairs MCQs",
+  "tag": "Banking & Financial CA",
+  "count": 34,
+  "withExpl": 34,
+  "file": "data/tests/august-2026-banking-financial-current-affairs-mcqs.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "banking-financial-current-affairs-july-2026",
+  "title": "BANKING & FINANCIAL CURRENT AFFAIRS JULY 2026",
+  "tag": "Banking & Financial CA",
+  "count": 59,
+  "withExpl": 9,
+  "file": "data/tests/banking-financial-current-affairs-july-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "digital-awareness-upi-rtgs-neft-ppi-imps-aeps-for-bank",
+  "title": "DIGITAL AWARENESS UPI , RTGS , NEFT , PPI , IMPS, AEPS for BANK",
+  "tag": "Digital Awareness",
+  "count": 33,
+  "withExpl": 13,
+  "file": "data/tests/digital-awareness-upi-rtgs-neft-ppi-imps-aeps-for-bank.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "govt-schemes-1",
+  "title": "GOVT SCHEMES -1",
+  "tag": "Govt Schemes",
+  "count": 56,
+  "withExpl": 28,
+  "file": "data/tests/govt-schemes-1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "july-2026-banking-financial-current-affairs-top-75-mcqs",
+  "title": "July 2026 Banking & Financial Current Affairs Top 75 MCQs",
+  "tag": "Banking & Financial CA",
+  "count": 32,
+  "withExpl": 31,
+  "file": "data/tests/july-2026-banking-financial-current-affairs-top-75-mcqs.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "july-2026-monthly-cal",
+  "title": "July 2026 Monthly CAL",
+  "tag": "Monthly Current Affairs",
+  "count": 134,
+  "withExpl": 6,
+  "file": "data/tests/july-2026-monthly-cal.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "monthly-ca-aug-2026-priya-mam-testbook",
+  "title": "MONTHLY CA AUG 2026 priya mam testbook",
+  "tag": "Monthly Current Affairs",
+  "count": 105,
+  "withExpl": 3,
+  "file": "data/tests/monthly-ca-aug-2026-priya-mam-testbook.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "monthly-ca-nov-2026",
+  "title": "MONTHLY CA NOV 2026",
+  "tag": "Monthly Current Affairs",
+  "count": 103,
+  "withExpl": 1,
+  "file": "data/tests/monthly-ca-nov-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "october-2026-banking-financial-current-affairs-mcqs",
+  "title": "October 2026 Banking & Financial Current affairs MCQs",
+  "tag": "Banking & Financial CA",
+  "count": 74,
+  "withExpl": 66,
+  "file": "data/tests/october-2026-banking-financial-current-affairs-mcqs.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "october-2026-top-150-mcqs-monthly-current-affairs-mcqs-one-shot",
+  "title": "October 2026 Top 150 MCQs Monthly Current Affairs MCQs One shot",
+  "tag": "Monthly Current Affairs",
+  "count": 136,
+  "withExpl": 128,
+  "file": "data/tests/october-2026-top-150-mcqs-monthly-current-affairs-mcqs-one-shot.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-clerk-pyq",
+  "title": "RRB CLERK PYQ",
+  "tag": "RRB Clerk",
+  "count": 40,
+  "withExpl": 4,
+  "file": "data/tests/rrb-clerk-pyq.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rrb-clerk-static-1",
+  "title": "RRB CLERK STATIC -1",
+  "tag": "RRB Clerk",
+  "count": 48,
+  "withExpl": 48,
+  "file": "data/tests/rrb-clerk-static-1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "sbi-clerk-paper-3",
+  "title": "SBI CLERK PAPER - 3",
+  "tag": "SBI Clerk",
+  "count": 65,
+  "withExpl": 0,
+  "file": "data/tests/sbi-clerk-paper-3.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "sbi-clerk-paper-1",
+  "title": "SBI CLERK PAPER -1",
+  "tag": "SBI Clerk",
+  "count": 73,
+  "withExpl": 1,
+  "file": "data/tests/sbi-clerk-paper-1.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "sbi-clerk-paper-5",
+  "title": "SBI CLERK PAPER -5",
+  "tag": "SBI Clerk",
+  "count": 50,
+  "withExpl": 0,
+  "file": "data/tests/sbi-clerk-paper-5.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "sbi-clerk-paper-2",
+  "title": "SBI CLERK PAPER-2",
+  "tag": "SBI Clerk",
+  "count": 75,
+  "withExpl": 2,
+  "file": "data/tests/sbi-clerk-paper-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "sbi-clerk-paper-4",
+  "title": "SBI CLERK PAPER-4",
+  "tag": "SBI Clerk",
+  "count": 56,
+  "withExpl": 0,
+  "file": "data/tests/sbi-clerk-paper-4.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "september-2026-banking-financial-current-affairs-top-mcqs",
+  "title": "September 2026 Banking & Financial Current Affairs Top Mcqs",
+  "tag": "Banking & Financial CA",
+  "count": 48,
+  "withExpl": 48,
+  "file": "data/tests/september-2026-banking-financial-current-affairs-top-mcqs.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "september-2026-one-shot-monthly-current-affairs-top-150-mcqs-series",
+  "title": "September 2026 One Shot Monthly Current Affairs Top 150 Mcqs Series",
+  "tag": "Monthly Current Affairs",
+  "count": 191,
+  "withExpl": 163,
+  "file": "data/tests/september-2026-one-shot-monthly-current-affairs-top-150-mcqs-series.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "september-current-affairs",
+  "title": "September current affairs",
+  "tag": "Monthly Current Affairs",
+  "count": 102,
+  "withExpl": 2,
+  "file": "data/tests/september-current-affairs.json",
+  "added": "2026-12-30"
+ }
+]

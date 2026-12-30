@@ -1,0 +1,6 @@
+{
+ "_help": "Per test id (the file name in data/tests without .json): question text prefix -> correct option letter. Applied by build_tests.py.",
+ "july-2026-banking-financial-current-affairs-top-75-mcqs": {
+  "Glomo, which was seen in the news recently": "C"
+ }
+}
