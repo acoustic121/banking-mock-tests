@@ -40,6 +40,16 @@
   "added": "2026-12-30"
  },
  {
+  "id": "ibps-clerk-final",
+  "title": "ibps clerk final",
+  "tag": "General",
+  "count": 132,
+  "withExpl": 132,
+  "withAi": 112,
+  "file": "data/tests/ibps-clerk-final.json",
+  "added": "2026-12-30"
+ },
+ {
   "id": "july-2026-banking-financial-current-affairs-top-75-mcqs",
   "title": "July 2026 Banking & Financial Current Affairs Top 75 MCQs",
   "tag": "Banking & Financial CA",
