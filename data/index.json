@@ -5,6 +5,7 @@
   "tag": "Banking & Financial CA",
   "count": 34,
   "withExpl": 34,
+  "withAi": 0,
   "file": "data/tests/august-2026-banking-financial-current-affairs-mcqs.json",
   "added": "2026-12-30"
  },
@@ -14,6 +15,7 @@
   "tag": "Banking & Financial CA",
   "count": 59,
   "withExpl": 9,
+  "withAi": 0,
   "file": "data/tests/banking-financial-current-affairs-july-2026.json",
   "added": "2026-12-30"
  },
@@ -23,6 +25,7 @@
   "tag": "Digital Awareness",
   "count": 33,
   "withExpl": 13,
+  "withAi": 0,
   "file": "data/tests/digital-awareness-upi-rtgs-neft-ppi-imps-aeps-for-bank.json",
   "added": "2026-12-30"
  },
@@ -32,6 +35,7 @@
   "tag": "Govt Schemes",
   "count": 56,
   "withExpl": 28,
+  "withAi": 0,
   "file": "data/tests/govt-schemes-1.json",
   "added": "2026-12-30"
  },
@@ -41,6 +45,7 @@
   "tag": "Banking & Financial CA",
   "count": 32,
   "withExpl": 31,
+  "withAi": 0,
   "file": "data/tests/july-2026-banking-financial-current-affairs-top-75-mcqs.json",
   "added": "2026-12-30"
  },
@@ -50,6 +55,7 @@
   "tag": "Monthly Current Affairs",
   "count": 134,
   "withExpl": 6,
+  "withAi": 0,
   "file": "data/tests/july-2026-monthly-cal.json",
   "added": "2026-12-30"
  },
@@ -59,6 +65,7 @@
   "tag": "Monthly Current Affairs",
   "count": 105,
   "withExpl": 3,
+  "withAi": 0,
   "file": "data/tests/monthly-ca-aug-2026-priya-mam-testbook.json",
   "added": "2026-12-30"
  },
@@ -68,6 +75,7 @@
   "tag": "Monthly Current Affairs",
   "count": 103,
   "withExpl": 1,
+  "withAi": 0,
   "file": "data/tests/monthly-ca-nov-2026.json",
   "added": "2026-12-30"
  },
@@ -77,6 +85,7 @@
   "tag": "Banking & Financial CA",
   "count": 74,
   "withExpl": 66,
+  "withAi": 0,
   "file": "data/tests/october-2026-banking-financial-current-affairs-mcqs.json",
   "added": "2026-12-30"
  },
@@ -86,6 +95,7 @@
   "tag": "Monthly Current Affairs",
   "count": 136,
   "withExpl": 128,
+  "withAi": 0,
   "file": "data/tests/october-2026-top-150-mcqs-monthly-current-affairs-mcqs-one-shot.json",
   "added": "2026-12-30"
  },
@@ -95,6 +105,7 @@
   "tag": "RRB Clerk",
   "count": 40,
   "withExpl": 4,
+  "withAi": 0,
   "file": "data/tests/rrb-clerk-pyq.json",
   "added": "2026-12-30"
  },
@@ -104,6 +115,7 @@
   "tag": "RRB Clerk",
   "count": 48,
   "withExpl": 48,
+  "withAi": 0,
   "file": "data/tests/rrb-clerk-static-1.json",
   "added": "2026-12-30"
  },
@@ -113,6 +125,7 @@
   "tag": "SBI Clerk",
   "count": 65,
   "withExpl": 0,
+  "withAi": 0,
   "file": "data/tests/sbi-clerk-paper-3.json",
   "added": "2026-12-30"
  },
@@ -122,6 +135,7 @@
   "tag": "SBI Clerk",
   "count": 73,
   "withExpl": 1,
+  "withAi": 0,
   "file": "data/tests/sbi-clerk-paper-1.json",
   "added": "2026-12-30"
  },
@@ -131,6 +145,7 @@
   "tag": "SBI Clerk",
   "count": 50,
   "withExpl": 0,
+  "withAi": 0,
   "file": "data/tests/sbi-clerk-paper-5.json",
   "added": "2026-12-30"
  },
@@ -140,6 +155,7 @@
   "tag": "SBI Clerk",
   "count": 75,
   "withExpl": 2,
+  "withAi": 0,
   "file": "data/tests/sbi-clerk-paper-2.json",
   "added": "2026-12-30"
  },
@@ -149,6 +165,7 @@
   "tag": "SBI Clerk",
   "count": 56,
   "withExpl": 0,
+  "withAi": 0,
   "file": "data/tests/sbi-clerk-paper-4.json",
   "added": "2026-12-30"
  },
@@ -158,6 +175,7 @@
   "tag": "Banking & Financial CA",
   "count": 48,
   "withExpl": 48,
+  "withAi": 0,
   "file": "data/tests/september-2026-banking-financial-current-affairs-top-mcqs.json",
   "added": "2026-12-30"
  },
@@ -167,6 +185,7 @@
   "tag": "Monthly Current Affairs",
   "count": 191,
   "withExpl": 163,
+  "withAi": 0,
   "file": "data/tests/september-2026-one-shot-monthly-current-affairs-top-150-mcqs-series.json",
   "added": "2026-12-30"
  },
@@ -176,6 +195,7 @@
   "tag": "Monthly Current Affairs",
   "count": 102,
   "withExpl": 2,
+  "withAi": 0,
   "file": "data/tests/september-current-affairs.json",
   "added": "2026-12-30"
  }

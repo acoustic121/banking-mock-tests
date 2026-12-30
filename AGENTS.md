@@ -26,6 +26,22 @@ Your usual job: **add new PDFs as new tests**, verify them, and publish. Do not 
 5. Publish: `./update.sh` (or `git add -A && git commit && git push`). Tell the owner the live link:
    https://acoustic121.github.io/banking-mock-tests/
 
+## AI explanations (for questions the PDF does not explain)
+The owner wants every question to have an explanation. `build_tests.py` (and so `./update.sh`) does this automatically:
+- PDF explanation present -> used as is. Missing -> a cached AI explanation is used, or a new one is requested from the Gemini API.
+- Needs `GEMINI_API_KEY` in the environment or in a git-ignored `.env` file in the repo root (key from https://aistudio.google.com/apikey).
+  Never print the key, commit it, or paste it into a file that is committed.
+- First time on a new key: run `python3 tools/build_tests.py --ai-limit 5`, read the 5 results in `tools/ai_explanations.json`, then run without the limit.
+- Results are cached in `tools/ai_explanations.json` (key `<question id>:<correct option index>`). **Commit this file.** Questions are never re-explained.
+- If the API is rate-limited it stops and saves progress; just run the build again later.
+
+**If there is no API key and you are an AI agent that can write text yourself:** run `python3 tools/build_tests.py --list-missing`,
+then for each question in `tools/missing_explanations.json` add an entry to `tools/ai_explanations.json`:
+`"<key>": {"b": ["bullet 1", "bullet 2", "bullet 3"], "m": "<your model name>", "t": "<YYYY-MM-DD>"}` (2-4 bullets, each under 200 characters,
+first bullet = why the marked correct option is right, the rest = useful related facts). Then run `python3 tools/build_tests.py` and publish.
+Rules for writing explanations: never contradict the marked correct answer; do not invent numbers, dates or names you are not sure of
+(many questions are about 2026 events you may not know - then stick to what the question states plus well-established background).
+
 ## What the parser expects (slide-style PDFs)
 Each question is a slide with the options A-E, followed by a second slide (or the same slide) where the right answer is marked:
 text colour change (red / yellow), a tick mark, a lone answer letter, or an option highlighted by a coloured box.
@@ -37,8 +53,8 @@ If a **new PDF has a different layout** (parser reports 0 questions, or many "sk
 `page.get_text("dict")` and render it to an image. Never guess answers; if an answer cannot be read from the PDF, skip that question and say so.
 
 ## Rules
-- Explanations must come from the PDF. Do **not** invent explanations or answers. If the owner asks for AI-written explanations,
-  put them in clearly and tell the owner they are AI-generated and unverified.
+- Answers must come from the PDF. Never guess or invent an answer. Explanations: use the PDF's own; AI writes them ONLY where the PDF has none
+  (see "AI explanations" above), and they are shown in the app with an "AI-generated" tag.
 - Never delete or rewrite existing test files by hand. Never `git push --force`.
 - Do not put the PDFs themselves in the repo (copyright); only the extracted JSON.
 - Firebase config in `js/firebase-config.js` is public by design; the data is protected by `firestore.rules`. Do not change the rules unless asked.

@@ -177,6 +177,7 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
 .expl { max-width: 900px; margin-top: 24px; border: 1px solid #cfe6d9; background: #f6fcf9; border-radius: 10px; padding: 16px 20px; }
 .expl h4 { margin: 0 0 8px; font-size: 15px; color: var(--green-d); display: flex; align-items: center; gap: 8px; }
 .expl ul { margin: 0; padding-left: 20px; } .expl li { margin: 4px 0; }
+.ai-tag { font-size: 11.5px; font-weight: 600; background: var(--amber-bg); color: #8a5a00; border: 1px solid #f1dca0; border-radius: 4px; padding: 1px 7px; cursor: help; }
 .expl.none { border-color: var(--line); background: #f8f9fb; color: var(--muted); }
 .qfoot { display: flex; align-items: center; gap: 10px; padding: 12px 22px; border-top: 1px solid var(--line); background: #fff; flex-wrap: wrap; flex: none; }
 .qfoot .grow { flex: 1; }

@@ -169,7 +169,7 @@ function testCard(t) {
     <div class="${cls}">
       <div>
         <h3>${esc(t.title)} ${prog ? '<span class="badge">In progress</span>' : ''}</h3>
-        <div class="meta"><span>${ICON.q}${t.count} Questions</span>${metaScore}<span>${ICON.bulb}${t.withExpl ? t.withExpl + ' with explanations' : 'No explanations in PDF'}</span></div>
+        <div class="meta"><span>${ICON.q}${t.count} Questions</span>${metaScore}<span>${ICON.bulb}${t.withExpl ? t.withExpl + ' with explanations' + (t.withAi ? ` (${t.withAi} AI)` : '') : 'No explanations'}</span></div>
       </div>
       <div class="card-btns">${btns}</div>
     </div>${pbar}
@@ -523,7 +523,7 @@ function renderSolution() {
             return `<button class="opt ${cls}" disabled><span class="l">${LET[i]}</span><span>${esc(o)}</span>${tag}</button>`;
           }).join('')}</div>
           ${q.e && q.e.length
-            ? `<div class="expl"><h4>${ICON.bulb.replace('<svg', '<svg style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2"')} Explanation</h4><ul>${q.e.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>`
+            ? `<div class="expl"><h4>${ICON.bulb.replace('<svg', '<svg style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2"')} Explanation${q.ai ? ' <span class="ai-tag" title="Written by AI because the source PDF has no explanation. Treat it as a study aid and verify facts.">AI-generated &middot; verify</span>' : ''}</h4><ul>${q.e.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>`
             : '<div class="expl none">The source PDF has no explanation for this question.</div>'}
         </div>
         <div class="qfoot">

@@ -8,6 +8,7 @@ A Testbook-style mock-test dashboard for banking exam practice (SBI / IBPS / RRB
 - Solutions show the correct answer plus the short explanation from the PDF (where the PDF has one)
 - Mark for review, palette, keyboard shortcuts, auto-save/resume, mobile friendly
 - Marking scheme is adjustable in **Settings** (default +1 / -0.25)
+- Where a PDF has no explanation, an **AI-written** one is added (tagged "AI-generated - verify"); see below
 - English only (Hindi lines in the PDFs are dropped)
 
 ## Using it
@@ -33,6 +34,18 @@ The parser reads the answer from each slide (red/yellow highlight, tick mark, or
 Questions whose answer cannot be found are skipped and listed by `build_tests.py`.
 If a PDF has a wrong answer detected, add it to `tools/answer_overrides.json` (question text prefix -> correct letter) and run `./update.sh`.
 
+## AI explanations for PDFs that have none
+
+`./update.sh` (via `tools/build_tests.py`) asks the Gemini API to write a short explanation for every question the PDF does not explain.
+They are cached in `tools/ai_explanations.json` (commit it) so each question is explained only once, and they are tagged in the app.
+
+1. Get a free key at https://aistudio.google.com/apikey
+2. In the repo folder create a file named `.env` containing one line: `GEMINI_API_KEY=your-key-here` (the file is git-ignored; never commit it).
+3. First try: `python3 tools/build_tests.py --ai-limit 5` and read the results in the app. Then run `./update.sh`.
+
+Options: `--no-ai` skips the AI step; `--ai-limit N` caps new explanations per run; `GEMINI_MODEL=...` forces a model.
+AI explanations are a study aid, not a source of truth - the model may not know 2026 events. The correct answer always comes from the PDF.
+
 ## History storage
 
 By default history is saved **in the browser** (Settings has Export/Import backup).
@@ -55,6 +68,7 @@ data/index.json              list of tests shown on the dashboard
 data/tests/*.json            questions, answers, explanations per test
 tools/build_tests.py         PDF -> JSON converter
 tools/answer_overrides.json  manual answer corrections
+tools/ai_explain.py          AI explanation step;  tools/ai_explanations.json = its cache
 update.sh                    rebuild + publish
 firestore.rules              security rules for optional sync
 ```

@@ -312,6 +312,7 @@ def parse_pdf(path):
 
 
 import argparse, datetime, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
 def slug(name):
@@ -366,9 +367,13 @@ def load_overrides():
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap = argparse.ArgumentParser(description='Build the mock-test data from PDFs and (optionally) add AI explanations.')
     ap.add_argument('--src', default=os.path.expanduser('~/Downloads/test series GK'))
-    ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data'))
+    ap.add_argument('--out', default=os.path.join(here, '..', 'data'))
+    ap.add_argument('--no-ai', action='store_true', help='do not add AI explanations')
+    ap.add_argument('--ai-limit', type=int, default=None, help='max number of NEW AI explanations this run (try 5 first)')
+    ap.add_argument('--list-missing', action='store_true', help='write tools/missing_explanations.json (questions with no explanation) and stop')
     a = ap.parse_args()
     out = os.path.abspath(a.out)
     os.makedirs(os.path.join(out, 'tests'), exist_ok=True)
@@ -379,7 +384,7 @@ def main():
             old[t['id']] = t
     today = datetime.date.today().isoformat()
     overrides = load_overrides()
-    index = []
+    built = []
     print(f"Reading PDFs from: {a.src}\n")
     for f in sorted(glob.glob(os.path.join(a.src, '*.pdf'))):
         name = os.path.basename(f)
@@ -409,14 +414,38 @@ def main():
             if ids[r['id']] > 1:
                 r['id'] = hashlib.sha1((r['id'] + '|'.join(r['o'])).encode()).hexdigest()[:10]
         title = title_of(name)
-        tid = slug(name)
-        json.dump(dict(id=tid, title=title, questions=rows), open(os.path.join(out, 'tests', tid + '.json'), 'w'),
-                  ensure_ascii=False, separators=(',', ':'))
-        index.append(dict(id=tid, title=title, tag=tag_of(title), count=len(rows),
-                          withExpl=sum(1 for r in rows if r['e']), file=f'data/tests/{tid}.json',
-                          added=old.get(tid, {}).get('added', today)))
+        built.append(dict(tid=slug(name), title=title, rows=rows, dropped=dropped))
+        pdf_expl = sum(1 for r in rows if r['e'])
         extra = f"  (skipped: {dict(dropped)})" if dropped else ''
-        print(f"{title[:62]:62} {len(rows):4} questions, {index[-1]['withExpl']:4} with explanation{extra}")
+        print(f"{title[:62]:62} {len(rows):4} questions, {pdf_expl:4} explained in PDF{extra}")
+
+    if a.list_missing:
+        cache = {}
+        cp = os.path.join(here, 'ai_explanations.json')
+        if os.path.exists(cp):
+            cache = json.load(open(cp, encoding='utf-8'))
+        miss = [dict(key=f"{r['id']}:{r['a']}", question=r['q'], options=r['o'], correct=chr(65 + r['a']))
+                for b in built for r in b['rows'] if not r['e'] and f"{r['id']}:{r['a']}" not in cache]
+        json.dump(miss, open(os.path.join(here, 'missing_explanations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f"\n{len(miss)} questions need an explanation -> tools/missing_explanations.json")
+        return
+
+    # ---- explanations the PDF does not have: reuse cached AI ones, generate the rest ----
+    allrows = [r for b in built for r in b['rows']]
+    if not a.no_ai:
+        import ai_explain
+        ai_explain.load_env(os.path.join(here, '..'))
+        print('\nExplanations for questions the PDF does not explain:')
+        cached, gen, missing = ai_explain.fill(allrows, os.path.join(here, 'ai_explanations.json'), limit=a.ai_limit)
+        print(f"  from cache: {cached}, newly written by AI: {gen}, still without explanation: {missing}")
+
+    index = []
+    for b in built:
+        json.dump(dict(id=b['tid'], title=b['title'], questions=b['rows']),
+                  open(os.path.join(out, 'tests', b['tid'] + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+        index.append(dict(id=b['tid'], title=b['title'], tag=tag_of(b['title']), count=len(b['rows']),
+                          withExpl=sum(1 for r in b['rows'] if r['e']), withAi=sum(1 for r in b['rows'] if r.get('ai')),
+                          file=f"data/tests/{b['tid']}.json", added=old.get(b['tid'], {}).get('added', today)))
     index.sort(key=lambda t: t['title'].lower())
     json.dump(index, open(idx_path, 'w'), ensure_ascii=False, indent=1)
     print(f"\nWrote {len(index)} tests, {sum(t['count'] for t in index)} questions -> {out}")
