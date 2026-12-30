@@ -47,9 +47,10 @@
   "id": "ibps-clerk-final",
   "title": "ibps clerk final",
   "tag": "General",
-  "count": 132,
+  "count": 133,
   "withExpl": 132,
-  "withAi": 112,
+  "withAi": 100,
+  "withOcr": 12,
   "file": "data/tests/ibps-clerk-final.json",
   "added": "2026-12-30"
  },
