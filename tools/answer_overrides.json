@@ -2,5 +2,17 @@
  "_help": "Per test id (the file name in data/tests without .json): question text prefix -> correct option letter. Applied by build_tests.py.",
  "july-2026-banking-financial-current-affairs-top-75-mcqs": {
   "Glomo, which was seen in the news recently": "C"
+ },
+ "tiger-reserves-abhyas-21-175": {
+  "Bor Tiger reserve": "A",
+  "Nameri Tiger reserve": "C",
+  "Pakhui Tiger reserve": "D",
+  "Pakke Tiger reserve": "A",
+  "Guru Ghasidas Tiger reserve": "C",
+  "Sanjay- dubri Tiger reserve": "D"
+ },
+ "notes-national-park-tiger-reserve": {
+  "Which of these is a buffer region of the Corbett": "A",
+  "Which is the largest Tiger Reserve in India": "C"
  }
 }

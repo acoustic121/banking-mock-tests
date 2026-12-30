@@ -410,8 +410,52 @@ def fills(page):
     return r
 
 
+
+def _margin_scores(page, opts):
+    from PIL import Image
+    import colorsys
+    zoom = 2.0
+    pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom))
+    img = Image.frombytes('RGB', [pix.width, pix.height], pix.samples)
+    px = img.load()
+    W, H = img.size
+    ys = [(o['bb'][1] + o['bb'][3]) / 2 for o in opts]
+    scores = []
+    for i, o in enumerate(opts):
+        up = (ys[i] - ys[i - 1]) / 2 if i > 0 else (ys[i + 1] - ys[i]) / 2
+        dn = (ys[i + 1] - ys[i]) / 2 if i + 1 < len(ys) else up
+        y0, y1 = int((ys[i] - up) * zoom), int((ys[i] + dn) * zoom)
+        x0, x1 = int(max(o['bb'][0] - 70, 0) * zoom), int((o['bb'][0] + 14) * zoom)
+        cnt = 0
+        for y in range(max(y0, 0), min(y1, H)):
+            for x in range(max(x0, 0), min(x1, W)):
+                r, g, bl = px[x, y]
+                h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, bl / 255)
+                if s > 0.5 and v > 0.25:
+                    cnt += 1
+        scores.append(cnt)
+    return scores
+
+
+def margin_ink_answer(page, opts, base_page=None, base_opts=None):
+    """Answer marked by hand: a pen 'Ans' / tick in the left margin of ONE option row. On a two-slide question the ink that
+    already exists on the plain question slide (base_page) is subtracted. Returns the letter, or None if there is no clear winner."""
+    if len(opts) < 3:
+        return None
+    scores = _margin_scores(page, opts)
+    if base_page is not None and base_opts and len(base_opts) == len(opts):
+        base = _margin_scores(base_page, base_opts)
+        scores = [max(s - t, 0) for s, t in zip(scores, base)]
+    order = sorted(range(len(scores)), key=lambda i: -scores[i])
+    top, second = scores[order[0]], scores[order[1]]
+    if top >= 10 and top >= 1.6 * max(second, 1):
+        return opts[order[0]]['k']
+    return None
+
+
 def detect_answer(qp, ap, qpage, apage):
     ao = ap["opts"]
+    qo = qp["opts"]
     qmap = {o["k"]: o for o in qp["opts"]}
     t = [o["k"] for o in ao if o["tick"]]
     if len(t) == 1:
@@ -427,6 +471,11 @@ def detect_answer(qp, ap, qpage, apage):
         odd = [o["k"] for o in ao if cnt[o["style"]] == 1]
         if len(odd) == 1:
             return odd[0], "outlier"
+    m = margin_ink_answer(apage, ao, None if qp is ap else qpage, None if qp is ap else qo)
+    if m:
+        return m, "pen"
+    if qp is ap:
+        return None, "none"          # single slide with no pen mark and no style difference: nothing reliable to go on
     fa = fills(apage)
     fq = {(c, round(r.x0), round(r.y0)) for c, r in fills(qpage)} if qp is not ap else set()
     new = [(c, r) for c, r in fa if (c, round(r.x0), round(r.y0)) not in fq]
@@ -630,11 +679,16 @@ def main():
     overrides = load_overrides()
     built = []
     print(f"Reading PDFs from: {a.src}\n")
-    for f in sorted(glob.glob(os.path.join(a.src, '*.pdf'))):
+    for f in sorted(glob.glob(os.path.join(a.src, '**', '*.pdf'), recursive=True)):
         name = os.path.basename(f)
+        sub = os.path.relpath(os.path.dirname(f), a.src)
+        folder_tag = None if sub == '.' else ('Static GK' if sub.lower() == 'static gk' else sub.title())   # PDFs in a sub-folder (e.g. 'static gk') get that folder as their type
         qs, doc = parse_pdf(f)
         seen = set(); rows = []; dropped = collections.Counter()
         for q in qs:
+            for prefix, letter in overrides.get(slug(name), {}).items():
+                if q['q'].lower().startswith(prefix.lower()):
+                    q['a'] = letter           # manual correction wins, and can also supply a missing key
             if not q['a']:
                 dropped['no answer key in PDF'] += 1; continue
             if len(q['o']) < 2 or any(not o for o in q['o']):
@@ -661,7 +715,10 @@ def main():
             if ids[r['id']] > 1:
                 r['id'] = hashlib.sha1((r['id'] + '|'.join(r['o'])).encode()).hexdigest()[:10]
         title = title_of(name)
-        built.append(dict(tid=slug(name), title=title, rows=rows, dropped=dropped))
+        if not rows:
+            print(f"{title[:62]:62}  skipped: no questions found (probably notes or an infographic, not a question paper)")
+            continue
+        built.append(dict(tid=slug(name), title=title, rows=rows, dropped=dropped, tag=folder_tag))
         pdf_expl = sum(1 for r in rows if r['e'])
         extra = f"  (skipped: {dict(dropped)})" if dropped else ''
         print(f"{title[:62]:62} {len(rows):4} questions, {pdf_expl:4} explained in PDF{extra}")
@@ -690,7 +747,7 @@ def main():
     for b in built:
         json.dump(dict(id=b['tid'], title=b['title'], questions=b['rows']),
                   open(os.path.join(out, 'tests', b['tid'] + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-        index.append(dict(id=b['tid'], title=b['title'], tag=tag_of(b['title']), count=len(b['rows']),
+        index.append(dict(id=b['tid'], title=b['title'], tag=b.get('tag') or tag_of(b['title']), count=len(b['rows']),
                           withExpl=sum(1 for r in b['rows'] if r['e']), withAi=sum(1 for r in b['rows'] if r.get('ai')), withOcr=sum(1 for r in b['rows'] if r.get('ocr')),
                           file=f"data/tests/{b['tid']}.json", added=old.get(b['tid'], {}).get('added', today)))
     index.sort(key=lambda t: t['title'].lower())

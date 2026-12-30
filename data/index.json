@@ -1,5 +1,16 @@
 [
  {
+  "id": "appointments-mcqs",
+  "title": "Appointments MCQs",
+  "tag": "Static GK",
+  "count": 75,
+  "withExpl": 75,
+  "withAi": 75,
+  "withOcr": 0,
+  "file": "data/tests/appointments-mcqs.json",
+  "added": "2026-12-30"
+ },
+ {
   "id": "august-2026-banking-financial-current-affairs-mcqs",
   "title": "August 2026 Banking & Financial Current Affairs MCQs",
   "tag": "Banking & Financial CA",
@@ -8,6 +19,17 @@
   "withAi": 0,
   "withOcr": 17,
   "file": "data/tests/august-2026-banking-financial-current-affairs-mcqs.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "awards-honors-2026",
+  "title": "AWARDS & HONORS 2026",
+  "tag": "Static GK",
+  "count": 43,
+  "withExpl": 43,
+  "withAi": 28,
+  "withOcr": 11,
+  "file": "data/tests/awards-honors-2026.json",
   "added": "2026-12-30"
  },
  {
@@ -22,6 +44,17 @@
   "added": "2026-12-30"
  },
  {
+  "id": "books-and-authors",
+  "title": "Books and Authors",
+  "tag": "Static GK",
+  "count": 49,
+  "withExpl": 49,
+  "withAi": 48,
+  "withOcr": 0,
+  "file": "data/tests/books-and-authors.json",
+  "added": "2026-12-30"
+ },
+ {
   "id": "digital-awareness-upi-rtgs-neft-ppi-imps-aeps-for-bank",
   "title": "DIGITAL AWARENESS UPI , RTGS , NEFT , PPI , IMPS, AEPS for BANK",
   "tag": "Digital Awareness",
@@ -30,6 +63,50 @@
   "withAi": 20,
   "withOcr": 0,
   "file": "data/tests/digital-awareness-upi-rtgs-neft-ppi-imps-aeps-for-bank.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "exercise-2026-2",
+  "title": "Exercise 2026 (2)",
+  "tag": "Static GK",
+  "count": 53,
+  "withExpl": 53,
+  "withAi": 45,
+  "withOcr": 0,
+  "file": "data/tests/exercise-2026-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "gi-tag-unesco-sites-ramsar-sites",
+  "title": "GI Tag+UNESCO Sites+Ramsar Sites",
+  "tag": "Static GK",
+  "count": 56,
+  "withExpl": 56,
+  "withAi": 56,
+  "withOcr": 0,
+  "file": "data/tests/gi-tag-unesco-sites-ramsar-sites.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "government-schemes-may-oct-2",
+  "title": "Government Schemes May-Oct (2)",
+  "tag": "Static GK",
+  "count": 63,
+  "withExpl": 63,
+  "withAi": 2,
+  "withOcr": 1,
+  "file": "data/tests/government-schemes-may-oct-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "government-schemes-may-oct-2",
+  "title": "Government Schemes May-Oct-2",
+  "tag": "Static GK",
+  "count": 27,
+  "withExpl": 27,
+  "withAi": 10,
+  "withOcr": 11,
+  "file": "data/tests/government-schemes-may-oct-2.json",
   "added": "2026-12-30"
  },
  {
@@ -96,6 +173,17 @@
   "withAi": 102,
   "withOcr": 0,
   "file": "data/tests/monthly-ca-nov-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "notes-national-park-tiger-reserve",
+  "title": "notes NATIoNAL PARK & TIGER RESERVE",
+  "tag": "Static GK",
+  "count": 22,
+  "withExpl": 22,
+  "withAi": 22,
+  "withOcr": 0,
+  "file": "data/tests/notes-national-park-tiger-reserve.json",
   "added": "2026-12-30"
  },
  {
@@ -228,6 +316,39 @@
   "withAi": 103,
   "withOcr": 0,
   "file": "data/tests/september-current-affairs.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "sports-2026-2",
+  "title": "SPORTS 2026 (2)",
+  "tag": "Static GK",
+  "count": 50,
+  "withExpl": 50,
+  "withAi": 36,
+  "withOcr": 5,
+  "file": "data/tests/sports-2026-2.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "summits-2026",
+  "title": "Summits 2026",
+  "tag": "Static GK",
+  "count": 30,
+  "withExpl": 30,
+  "withAi": 21,
+  "withOcr": 0,
+  "file": "data/tests/summits-2026.json",
+  "added": "2026-12-30"
+ },
+ {
+  "id": "tiger-reserves-abhyas-21-175",
+  "title": "tiger reserves abhyas 21[175]",
+  "tag": "Static GK",
+  "count": 22,
+  "withExpl": 22,
+  "withAi": 21,
+  "withOcr": 0,
+  "file": "data/tests/tiger-reserves-abhyas-21-175.json",
   "added": "2026-12-30"
  }
 ]
