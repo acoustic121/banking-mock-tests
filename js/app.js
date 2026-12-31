@@ -599,7 +599,7 @@ async function syncNow(silent) {
 /* ------------------------------------------------------------------ actions */
 const actions = {
   burger() { $('#side').classList.toggle('open'); },
-  filter(el) { ui.filter = el.dataset.k; route(); },
+  filter(el) { ui.filter = el.dataset.k; if (ui.filter === 'all') { ui.tag = 'all'; ui.q = ''; } route(); },
   tag(el) { ui.tag = el.dataset.k; route(); },
   start(el) { closeModal(); openStart(el.dataset.id); },
   close() { closeModal(); },
