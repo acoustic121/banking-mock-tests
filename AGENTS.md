@@ -67,6 +67,10 @@ and the build says so.
   `data/tests/*.json` from git and compare ids and answer indexes).
 - When writing AI explanations by hand/agent, the marked answer in the PDF is authoritative: an agent that "knows better" must not rewrite it.
   Check the first bullet of each explanation mentions the marked option (writers contradicted the key in 9 of ~3,800 cases).
+- "Testbook one-slide" layout (STATIC GK SET 1): the question slide itself shows the right option as a dark green row (`green_row_answer`), the next
+  slide is the explanation, headed `(B) answer` (turned into "Correct answer: ..." by `clean_expl`). Text drawn twice on top of itself is de-duplicated
+  in `page_lines`; wrapped two-column (English | Hindi) options are handled by the `relaxed` fallback in `parse_page`; "Topic: ..." / "Energy | ..."
+  header lines and "Question 23" labels are dropped. A "Quick revision" table at the end may list more questions than the PDF has slides: only slides count.
 
 ## What the parser expects (slide-style PDFs)
 Each question is a slide with the options A-E, followed by a second slide (or the same slide) where the right answer is marked:

@@ -233,7 +233,7 @@ def run_ocr(path, doc):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def page_lines(page, native_only=False):
+def page_lines(page, native_only=False, relaxed=False):
     key = (page.parent.name, page.number)
     if not native_only and key in OCR:
         return _fix_ocr(OCR[key]), []
@@ -253,6 +253,19 @@ def page_lines(page, native_only=False):
                             cols=tuple(sorted({x["color"] for x in sp})), size=round(sp[0]["size"])))
     ticks = [l for l in raw if re.fullmatch(r'\s*[' + TICKCH + r']\s*', l["t"])]
     rest = [l for l in raw if l not in ticks]
+    # the same text drawn twice on top of itself (e.g. white-on-green answer row + a dark copy): keep one,
+    # otherwise the option letter and its text no longer pair up
+    seen, uniq = [], []
+    for l in rest:
+        if any(u["t"] == l["t"] and all(abs(u["bb"][i] - l["bb"][i]) <= 3 for i in range(4)) for u in seen):
+            continue
+        seen.append(l); uniq.append(l)
+    rest = uniq
+    if relaxed:
+        # two-column bilingual options: the Hindi copy sits in a right-hand column and is interleaved by height with the
+        # (possibly wrapped) English lines, which breaks option text; it is dropped anyway
+        en_fonts = {l["font"] for l in rest if l["x"] < 300 and not DEV.search(l["t"])}
+        rest = [l for l in rest if not (l["x"] >= 300 and (DEV.search(l["t"]) or l["font"] not in en_fonts))]
     # a lone option letter ("A", "B." ...) belongs to the text on the same row, wherever it was written
     LONE = re.compile(r'[A-Ea-e][\.\)]?')
     lone = [l for l in rest if LONE.fullmatch(l["t"])]
@@ -261,6 +274,13 @@ def page_lines(page, native_only=False):
         mates = [l for l in rest if l is not lt and id(l) not in used and not LONE.fullmatch(l["t"])
                  and abs(l["y"] - lt["y"]) <= 6 and abs(((l["bb"][1] + l["bb"][3]) - (lt["bb"][1] + lt["bb"][3])) / 2) <= 8
                  and 0 < (l["x"] - lt["x"]) < 120 or (id(l) not in used and l is not lt and not LONE.fullmatch(l["t"]) and abs(l["y"] - lt["y"]) <= 6 and 0 < (lt["x"] - l["bb"][2]) < 60)]
+        if not mates and relaxed:
+            # wrapped option: the letter is centred on the row, so it can sit between the option's first and second line
+            c = (lt["bb"][1] + lt["bb"][3]) / 2
+            cand = [l for l in rest if l is not lt and id(l) not in used and not LONE.fullmatch(l["t"])
+                    and 0 < l["x"] - lt["x"] < 120 and l["bb"][1] - 3 <= c <= l["bb"][3] + 3]
+            if cand:
+                mates = [min(cand, key=lambda l: l["y"])]
         if len(mates) == 1:
             m = mates[0]
             used.add(id(m)); used.add(id(lt))
@@ -331,6 +351,7 @@ def scrub_q(t):
     t = WM.sub(' ', t)
     t = re.sub(r'\s+', ' ', t).strip()
     t = re.sub(r'^(Q\s*\.?\s*\d*\s*[\.\):\-\u2013]|Q\s+(?=[A-Z])|\d{1,3}\s*[\.\)])\s*', '', t)
+    t = re.sub(r'^Question\s*\d{1,3}\s*[\.\):\-\u2013]?\s*(?=[A-Z])', '', t)
     t = re.sub(r'\s+Q$', '', t)
     # a few words after the question mark are leftovers of the Hindi line (an acronym, a year): drop them
     m = re.search(r'\?', t)
@@ -395,8 +416,16 @@ def option_seq(L, rx, gappy=False):
 
 
 def parse_page(page, gappy=False):
-    L0, ticks = page_lines(page)
-    L = [l for l in L0 if not JUNK.search(l["t"])]
+    r = _parse_page(page, gappy)
+    if r is None:
+        r = _parse_page(page, gappy, relaxed=True)
+    return r
+
+
+def _parse_page(page, gappy=False, relaxed=False):
+    L0, ticks = page_lines(page, relaxed=relaxed)
+    L = [l for l in L0 if not JUNK.search(l["t"]) and not re.match(r'\s*Topic\s*:', l["t"])
+         and not (l is L0[0] and re.fullmatch(r'[A-Za-z&,/\- ]{2,40}\s*\|\s*\S.*', l["t"]) and DEV.search(l["t"]))]   # "Topic: Banking & RBI | ..." / "Energy | ..." header
     need = 1 if gappy else 4
     seq = option_seq(L, OPT, gappy)
     if len(seq) < need:
@@ -510,6 +539,24 @@ def margin_ink_answer(page, opts, base_page=None, base_opts=None):
     return None
 
 
+def green_row_answer(page, opts):
+    """Testbook slides: the right option's row is filled dark green (white rows for the others). Exactly one row must match."""
+    hit = set()
+    for d in page.get_drawings():
+        f = d.get("fill")
+        rc = d["rect"]
+        if f is None or len(f) < 3 or rc.width < 150 or not 20 <= rc.height <= 90:
+            continue
+        r, g, b = f[:3]
+        if not (g > r + 0.2 and g > b + 0.05 and g < 0.7):
+            continue
+        for o in opts:
+            cy = (o["bb"][1] + o["bb"][3]) / 2
+            if rc.y0 - 2 <= cy <= rc.y1 + 2 and rc.x0 - 5 <= o["bb"][0] <= rc.x1:
+                hit.add(o["k"])
+    return hit.pop() if len(hit) == 1 else None
+
+
 def detect_answer(qp, ap, qpage, apage):
     ao = ap["opts"]
     qo = qp["opts"]
@@ -528,6 +575,9 @@ def detect_answer(qp, ap, qpage, apage):
         odd = [o["k"] for o in ao if cnt[o["style"]] == 1]
         if len(odd) == 1:
             return odd[0], "outlier"
+    g = green_row_answer(apage, ao)
+    if g:
+        return g, "green"
     m = margin_ink_answer(apage, ao, None if qp is ap else qpage, None if qp is ap else qo)
     if m:
         return m, "pen"
@@ -565,6 +615,9 @@ def explanation(doc, idxs):
             if DEV.search(t):
                 t = cut_hi(t)
                 if not t:
+                    continue
+                # Latin leftover of a Hindi translation line that is just the end of the English line above it
+                if prev is not None and norm(t) and norm(t) in norm(prev["t"]):
                     continue
             if len(t) < 3:
                 continue
@@ -713,6 +766,12 @@ def qid(q):
 
 def clean_expl(items):
     out = []
+    # an answer slide opens with a header such as "(B) 5.50%" or "Tata Power floating solar (E) Ocean Sun":
+    # turn it into "Correct answer: 5.50%" / "Tata Power floating solar: Ocean Sun"
+    m = items and re.fullmatch(r'(?:(?P<t>[^()]{0,80}?)\s)?\([A-E]\)\s*(?P<a>\S.{0,90})', items[0].strip())
+    if m:
+        topic = re.sub(r'\s*\|.*$', '', m.group('t') or '').strip()
+        items = [(f"{topic}: {m.group('a')}" if topic else f"Correct answer: {m.group('a')}")] + list(items[1:])
     for e in items:
         e = re.sub(r'^\s*(\d{1,2}\s*[\)\.]|[•●▪◦\-–—*])\s*', '', e).strip()
         if len(e) < 4 or re.fullmatch(r'[\W\d]+', e):

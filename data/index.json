@@ -1397,6 +1397,17 @@
   "added": "2026-12-30"
  },
  {
+  "id": "static-gk-set-1",
+  "title": "STATIC GK SET 1",
+  "tag": "Static GK",
+  "count": 45,
+  "withExpl": 45,
+  "withAi": 0,
+  "withOcr": 0,
+  "file": "data/tests/static-gk-set-1.json",
+  "added": "2026-12-31"
+ },
+ {
   "id": "summits-2026",
   "title": "Summits 2026",
   "tag": "Static GK",
