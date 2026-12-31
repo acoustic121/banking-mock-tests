@@ -1313,15 +1313,6 @@
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
 },
-"4864a145ce:3": {
-"b": [
-"The maximum compensation for loss of time, expenses, harassment or mental anguish is ₹5 lakh, as per the source.",
-"This is separate from compensation for the actual financial loss suffered by the complainant.",
-"The RBI Ombudsman mechanism is free for complainants."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
 "160700dee7:1": {
 "b": [
 "The RBI retained the policy repo rate at 5.25% after the August 2026 MPC meeting, as per the source.",
@@ -5435,12 +5426,12 @@
 },
 "428ef906b2:2": {
 "b": [
-"Dinesh Sharma was appointed Lieutenant Governor of the Andaman and Nicobar Islands on 5 September 2026, as per the source.",
-"Lieutenant Governors of Union Territories are appointed by the President of India.",
-"The capital of Andaman and Nicobar Islands is Sri Vijaya Puram, formerly Port Blair."
+"Dr Dinesh Sharma was appointed Lieutenant Governor of the Andaman and Nicobar Islands by President Droupadi Murmu on 5 September 2026.",
+"The Lieutenant Governor is the administrator of the Union Territory and is appointed by the President.",
+"Port Blair (now Sri Vijaya Puram) is the capital of the Union Territory."
 ],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
 },
 "74a9caa6d9:0": {
 "b": [
@@ -6859,15 +6850,6 @@
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
 },
-"e3cde25c44:2": {
-"b": [
-"As per the source, Hanle became Ladakh's first Heritage Village.",
-"Hanle in Ladakh is known for the Indian Astronomical Observatory and the Hanle Dark Sky Reserve.",
-"Ladakh is a Union Territory with Leh as its largest town."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
 "71f07109a4:1": {
 "b": [
 "As per the source, Sanjukta Parashar became the first female IPS officer to head CRPF's CoBRA battalion.",
@@ -7008,15 +6990,6 @@
 "As per the source, India's foreign exchange reserves hit a record high of approximately $785.7 billion.",
 "The RBI publishes weekly data on India's forex reserves.",
 "Forex reserves include foreign currency assets, gold, SDRs and the reserve tranche position with the IMF."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
-"25a2c10fb7:2": {
-"b": [
-"As per the source, Ashwini Vaishnaw is scheduled to present the Rajbhasha Awards at the Hindi Diwas 2026 conference in Mumbai.",
-"Hindi Diwas is observed on 14 September, marking the day in 1949 when the Constituent Assembly adopted Hindi as the Union's official language.",
-"Article 343 of the Constitution deals with the official language of the Union."
 ],
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
@@ -7422,15 +7395,6 @@
 "Mount Anak Krakatau's eruption caused major aviation disruption across Indonesia in early September 2026, as per the current-affairs source.",
 "Anak Krakatau lies in the Sunda Strait between Java and Sumatra and grew in the caldera left by the 1883 Krakatoa eruption.",
 "Indonesia lies on the Pacific Ring of Fire and has many active volcanoes."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
-"82dd3e131a:0": {
-"b": [
-"Gulab Chand Kataria was appointed Lieutenant Governor of the Andaman and Nicobar Islands, as per the current-affairs source.",
-"The Andaman and Nicobar Islands is a Union Territory; its capital is Sri Vijaya Puram (earlier Port Blair).",
-"Lieutenant Governors of UTs are appointed by the President of India."
 ],
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
@@ -7967,15 +7931,6 @@
 "Anand RK and Suparna Sharma are the two Indian journalists named as winners of the Pulitzer Prize 2026 for their work trAPPed, as per the source.",
 "The Pulitzer Prizes are administered by Columbia University in New York.",
 "They were established by newspaper publisher Joseph Pulitzer and recognise excellence in journalism, literature and music."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
-"a34731f22a:4": {
-"b": [
-"Dr. M. S. Swaminathan is the name marked as the recipient of the 9th Prof. M.S. Swaminathan Award for 2024-25, as per the source.",
-"M. S. Swaminathan is known as the father of the Green Revolution in India.",
-"He was the founder of the M. S. Swaminathan Research Foundation, Chennai."
 ],
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
@@ -12160,15 +12115,6 @@
 "As per the source this question is based on, India's CPI retail inflation rate in July 2026 was 3.93%.",
 "CPI inflation is compiled and released monthly by the National Statistics Office (MoSPI).",
 "The RBI targets CPI inflation at 4% with a tolerance band of plus or minus 2 percentage points under the flexible inflation targeting framework."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
-"6520670df8:0": {
-"b": [
-"As per the key marked, Ashwini Vaishnaw announced India Post's record first-quarter revenue milestone.",
-"India Post is a department under the Ministry of Communications.",
-"India Post Payments Bank (IPPB), launched in 2018, operates under India Post."
 ],
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
@@ -23221,15 +23167,6 @@
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
 },
-"7fc8acffef:0": {
-"b": [
-"As per the source this question is based on, the 16th India-Singapore Defence Policy Dialogue was held in New Delhi, so option A is correct.",
-"India and Singapore regularly hold bilateral exercises such as SIMBEX.",
-"Singapore's capital is Singapore City."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
 "def67765f0:1": {
 "b": [
 "As per the source this question is based on, sacred Buddhist relics from Sanchi Stupa are being sent to Mongolia, so option B is correct.",
@@ -25551,15 +25488,6 @@
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
 },
-"eb14e04c0c:2": {
-"b": [
-"The marked answer is 12 years, as per the source this question is based on.",
-"Skill India Mission was launched on 15 July 2015, along with the National Skill Development Mission and the National Policy for Skill Development and Entrepreneurship 2015.",
-"The Ministry of Skill Development and Entrepreneurship (MSDE) was set up as a separate ministry in November 2014."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
 "b2f8510bbf:2": {
 "b": [
 "As per the Second Advance Estimates, the projected horticulture production for 2025-26 is 3,777.76 lakh tonnes (the marked option).",
@@ -27059,15 +26987,6 @@
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
 },
-"1eba2c7481:3": {
-"b": [
-"The marked option is 1,25,000 km as the total road length for PMGSY-IV, as per the answer key.",
-"PMGSY, the Pradhan Mantri Gram Sadak Yojana, was launched in December 2000 to provide all-weather road connectivity to unconnected habitations.",
-"PMGSY is run by the Ministry of Rural Development; PMGSY-IV was approved in 2024 for connecting unconnected habitations, with a focus on bridges and all-weather roads."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
 "a93c3f7edd:1": {
 "b": [
 "Anji Khad Bridge is in Jammu and Kashmir, so option B is correct.",
@@ -27199,15 +27118,6 @@
 "National Waterway-2 (NW-2) is on the Brahmaputra River between Sadiya and Dhubri in Assam, so option D is correct.",
 "NW-1 is on the Ganga-Bhagirathi-Hooghly between Prayagraj and Haldia, and NW-3 is the West Coast Canal in Kerala.",
 "National Waterways are declared by the National Waterways Act, 2016, and are developed by the Inland Waterways Authority of India (IWAI)."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
-"9e6cacefa3:2": {
-"b": [
-"The marked option is Gland, Switzerland, as per the answer key.",
-"CITES (Convention on International Trade in Endangered Species of Wild Fauna and Flora) was signed in 1973 and came into force in 1975.",
-"Its Secretariat is administered by UNEP, and species are listed in three Appendices (I, II and III) depending on the level of protection."
 ],
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
@@ -27977,15 +27887,6 @@
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
 },
-"f2a1f11c83:1": {
-"b": [
-"The marked answer is Federal Bank, which the source says partnered with Northern Arc Capital to expand formal credit access.",
-"Northern Arc Capital is an NBFC that works on credit for underserved segments and lending partnerships.",
-"Federal Bank is a private sector bank headquartered in Aluva, Kerala."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
 "2755a0b4fc:3": {
 "b": [
 "As per the source, RBI imposed a Rs 31.80 lakh penalty on Yes Bank for non-compliance with certain KYC provisions.",
@@ -28024,12 +27925,12 @@
 },
 "4864a145ce:2": {
 "b": [
-"As per the source, the maximum compensation for loss of time, expenses, harassment or mental anguish under the new RBI Ombudsman framework is Rs 3 lakh.",
-"The RBI Integrated Ombudsman Scheme, 2021 merged earlier banking, NBFC and digital transaction ombudsman schemes into one.",
-"Customers can lodge complaints on the RBI's Complaint Management System or via the CMS portal."
+"Under the RBI Integrated Ombudsman Scheme 2026 (effective 1 July 2026), the maximum compensation for loss of time, expenses, harassment and mental anguish is ₹3 lakh.",
+"This is separate from compensation for the actual consequential financial loss, which is capped at ₹30 lakh.",
+"The limit was raised from ₹1 lakh under the earlier scheme."
 ],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
 },
 "db70718fcc:0": {
 "b": [
@@ -28072,15 +27973,6 @@
 "As per the source, the estimated cost of the Kavach Version 4.0 project was Rs 295 crore.",
 "Kavach is India's indigenously developed Automatic Train Protection system, meant to prevent train collisions.",
 "Kavach was developed by RDSO with Indian industry partners under the Indian Railways."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
-"ed22fbc27e:1": {
-"b": [
-"As per the source, India's mutual fund industry reported approximately 20 crore folios as of June 2026.",
-"A folio is an account number assigned to an investor by a mutual fund house.",
-"AMFI (Association of Mutual Funds in India) publishes monthly industry data; SEBI is the regulator."
 ],
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
@@ -29017,15 +28909,6 @@
 "As per the source this question is based on, ICICI Bank partnered with Visa to launch a USD-denominated debit card for NRIs through its GIFT City branch.",
 "GIFT City (Gujarat International Finance Tec-City) in Gandhinagar is India's first International Financial Services Centre.",
 "IFSCs are regulated by the International Financial Services Centres Authority (IFSCA)."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
-"27b372dba0:2": {
-"b": [
-"As per the source this question is based on, Mega International Commercial Bank became the first Taiwanese bank to set up a branch in GIFT City in May 2026.",
-"GIFT City, in Gandhinagar, Gujarat, hosts India's first International Financial Services Centre.",
-"IFSCA, headquartered at GIFT City, is the unified regulator for IFSC operations."
 ],
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
@@ -35772,15 +35655,6 @@
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
 },
-"05a620c3ba:1": {
-"b": [
-"The marked answer is NSE and BSE as the two institutions signing the May 2026 MoU on corporate governance, ESG and capital markets.",
-"NSE (National Stock Exchange) and BSE (Bombay Stock Exchange) are India's two main stock exchanges, both based in Mumbai.",
-"SEBI is the regulator of securities markets, set up in 1988 and given statutory status in 1992."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
 "dfd84dba84:3": {
 "b": [
 "The Indian Institute of Corporate Affairs (IICA) functions under the Ministry of Corporate Affairs.",
@@ -37307,14 +37181,6 @@
 "The Commonwealth Games 2030 will be hosted in Ahmedabad, Gujarat.",
 "The 2030 edition is the centenary edition of the Games, which began as the British Empire Games in 1930.",
 "Delhi hosted the Commonwealth Games in 2010."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
-"9b4bc7349b:3": {
-"b": [
-"As per the source, DRDO partnered with CSIR (Council of Scientific and Industrial Research) in February 2026 on a joint research initiative for high-altitude survival and advanced medical technologies for soldiers.",
-"DRDO is the research and development wing of the Ministry of Defence; CSIR is a network of national laboratories under the Ministry of Science and Technology."
 ],
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
@@ -43088,12 +42954,12 @@
 },
 "856a066650:0": {
 "b": [
-"CTBC Bank is marked as the first Taiwanese bank to set up a branch in GIFT City, Gujarat.",
-"GIFT City (Gujarat International Finance Tec-City) in Gandhinagar is India's first International Financial Services Centre (IFSC).",
-"IFSCA is the unified regulator for the IFSC."
+"CTBC Bank became the first Taiwanese bank to open a branch at GIFT City, Gujarat, in May 2026.",
+"GIFT City (Gujarat International Finance Tec-City) hosts India's International Financial Services Centre, regulated by IFSCA.",
+"CTBC Bank is headquartered in Taiwan."
 ],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
 },
 "ded25bcc30:4": {
 "b": [
@@ -45210,5 +45076,131 @@
 ],
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
+},
+"a34731f22a:2": {
+"b": [
+"Dr. Ch. Srinivasa Rao received the 9th Prof. M.S. Swaminathan Award for 2024-25, honoured for his work on climate-resilient agriculture.",
+"The award is instituted by the Retired ICAR Employees Association with Nuziveedu Seeds Ltd; it carries a gold medal, a citation and ₹2 lakh.",
+"It is named after Prof. M. S. Swaminathan (1925-2023), the father of the Green Revolution in India; so he cannot be the recipient."
+],
+"m": "claude-sonnet-5-5 (checked against news reports)",
+"t": "2026-12-31"
+},
+"6520670df8:1": {
+"b": [
+"Union Communications Minister Jyotiraditya Scindia announced India Post's record first-quarter (Q1 FY27) revenue on 14 July 2026.",
+"Revenue was about ₹4,009 crore, up roughly 22% on the same quarter last year, and the first time a Q1 crossed ₹4,000 crore.",
+"India Post (Department of Posts) functions under the Ministry of Communications; the announcement was made at its quarterly business review in New Delhi."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"9e6cacefa3:3": {
+"b": [
+"The CITES Secretariat is located in Geneva, Switzerland, and is administered by the United Nations Environment Programme (UNEP).",
+"CITES is the Convention on International Trade in Endangered Species of Wild Fauna and Flora, signed in 1973 and in force since 1975.",
+"Gland, Switzerland, is home to IUCN and WWF International, not to the CITES Secretariat."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"1eba2c7481:1": {
+"b": [
+"PMGSY-IV targets about 62,500 km of all-weather road (with bridges) to connect about 25,000 unconnected habitations.",
+"The Union Cabinet approved it on 11 September 2024 for FY 2024-25 to 2028-29, with a total outlay of ₹70,125 crore.",
+"Eligible habitations: population above 500 in plain areas, above 250 in North-East and hill states, and above 100 in LWE-affected districts."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"f2a1f11c83:2": {
+"b": [
+"YES Bank entered into a strategic partnership with Northern Arc Capital in June 2026 to widen access to formal credit across India.",
+"Northern Arc's network of originator partners and its platforms (nPOS, NIMBUS, NuScore) are to be linked with YES Bank's digital lending set-up.",
+"The tie-up also integrates Altifi, Northern Arc's digital bonds platform, with YES Bank's wealth business."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"ed22fbc27e:4": {
+"b": [
+"AMFI data put the mutual fund industry at about 27.86 crore folios at the end of June 2026, so about 30 crore is the closest option.",
+"The industry added about 20 lakh net folios in June 2026, and retail investors hold about 91% of all folios.",
+"Unique investors (about 6.19 crore) are far fewer than folios because one investor can hold several folios."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"05a620c3ba:2": {
+"b": [
+"NISM (National Institute of Securities Markets) and IICA (Indian Institute of Corporate Affairs) signed the MoU on 19 May 2026 in Mumbai, in the presence of SEBI Chairman Tuhin Kanta Pandey.",
+"It covers corporate governance, ESG and sustainability reporting and capital market development, through joint studies, conferences, curriculum and faculty exchange.",
+"NISM is the educational institution set up by SEBI; IICA is the corporate-affairs think tank and training body of the Ministry of Corporate Affairs."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"9b4bc7349b:3": {
+"b": [
+"DRDO signed a strategic agreement with CSIR (Council of Scientific and Industrial Research) in February 2026 (reported around 11 February).",
+"The collaboration aims to co-develop technologies for human survival and performance at extreme high altitude, such as survival gear and off-grid energy systems for remote areas.",
+"CSIR is India's largest network of public research laboratories; 'DRDO on its own' cannot be a partner."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"eb14e04c0c:1": {
+"b": [
+"Skill India Mission was launched on 15 July 2015, so in 2026 it completed 11 years (11th anniversary on 15 July 2026, World Youth Skills Day).",
+"It is run by the Ministry of Skill Development and Entrepreneurship and covers NSQF-aligned skilling, upskilling and reskilling.",
+"Flagship programmes include PMKVY, the National Apprenticeship Promotion Scheme and the Jan Shikshan Sansthan scheme."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"e3cde25c44:1": {
+"b": [
+"Kumik village in the Zanskar region was declared Ladakh's first Heritage Village on 15 September 2026 by Lt Governor Vinai Kumar Saxena.",
+"Zanskar is a remote valley in the Kargil district of Ladakh.",
+"Hanle, known for its Dark Sky Reserve and observatory, is not the village declared in the reports."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"25a2c10fb7:1": {
+"b": [
+"Home and Cooperation Minister Amit Shah was scheduled to present the Rajbhasha awards at the Hindi Diwas 2026 conference in Mumbai (14 September 2026).",
+"Hindi Diwas is observed every year on 14 September, since Hindi was adopted as an official language of the Union on that day in 1949.",
+"The Rajbhasha Gaurav and Rajbhasha Kirti awards are given by the Department of Official Language, Ministry of Home Affairs."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"82dd3e131a:2": {
+"b": [
+"Dr Dinesh Sharma was appointed Lieutenant Governor of the Andaman and Nicobar Islands by President Droupadi Murmu on 5 September 2026.",
+"The Lieutenant Governor is the administrator of the Union Territory and is appointed by the President.",
+"Port Blair (now Sri Vijaya Puram) is the capital of the Union Territory."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"27b372dba0:3": {
+"b": [
+"CTBC Bank became the first Taiwanese bank to open a branch at GIFT City, Gujarat, in May 2026.",
+"GIFT City (Gujarat International Finance Tec-City) hosts India's International Financial Services Centre, regulated by IFSCA.",
+"CTBC Bank is headquartered in Taiwan."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"7fc8acffef:1": {
+"b": [
+"The 16th India-Singapore Defence Policy Dialogue was held in Singapore on 28 May 2026.",
+"It was co-chaired by Defence Secretary Rajesh Kumar Singh and Singapore's Permanent Secretary (Defence).",
+"The dialogue is the main annual forum for defence cooperation between the two countries."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
 }
 }

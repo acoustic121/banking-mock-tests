@@ -71,6 +71,9 @@ and the build says so.
   slide is the explanation, headed `(B) answer` (turned into "Correct answer: ..." by `clean_expl`). Text drawn twice on top of itself is de-duplicated
   in `page_lines`; wrapped two-column (English | Hindi) options are handled by the `relaxed` fallback in `parse_page`; "Topic: ..." / "Energy | ..."
   header lines and "Question 23" labels are dropped. A "Quick revision" table at the end may list more questions than the PDF has slides: only slides count.
+- Some slides carry a PRINTED answer (coloured option) and a HAND-DRAWN circle on a different option; the printed one can be wrong (e.g. the 9th
+  M.S. Swaminathan Award slide prints option E, the teacher circled C = the real answer). Questions found wrong after checking the web go into
+  `tools/answer_overrides.json`, and their explanation into `tools/ai_explanations.json` under the NEW key `<question id>:<new option index>`.
 
 ## What the parser expects (slide-style PDFs)
 Each question is a slide with the options A-E, followed by a second slide (or the same slide) where the right answer is marked:
