@@ -42737,15 +42737,6 @@
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
 },
-"f2d03187e1:0": {
-"b": [
-"Squadron Leader Shivangi Singh is marked as the first woman IAF officer to achieve the Category-A QFI rating.",
-"A Qualified Flying Instructor (QFI) trains other pilots, and Category-A is a high instructor rating.",
-"As per the source this question is based on, the achievement was reported in 2026."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
 "7a126e9f17:4": {
 "b": [
 "The Royal Order of the Polar Star is marked as the award conferred on PM Modi during his visit to Sweden in May 2026.",
@@ -45211,5 +45202,14 @@
 ],
 "m": "claude-sonnet-5-5 (checked against web sources)",
 "t": "2026-12-31"
+},
+"f2d03187e1:1": {
+"b": [
+"Squadron Leader Saanya: the IAF announced on 18 May 2026 that she is the first woman officer to earn the Category-A Qualified Flying Instructor (QFI) rating, the highest instructor grade.",
+"A QFI trains other pilots; Category-C is for trainee instructors, Category-B for standard instructors and Category-A is the top grade.",
+"Squadron Leader Shivangi Singh, a Rafale pilot, was reported in October 2025 as the first Indian woman to get the QFI badge, which was not the Cat-A rating."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2027-01-01"
 }
 }
