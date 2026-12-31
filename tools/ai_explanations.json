@@ -26170,15 +26170,6 @@
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
 },
-"6597509885:2": {
-"b": [
-"As per the source, the first fully functional PM MITRA Park is at Virudhunagar, Tamil Nadu.",
-"PM MITRA stands for PM Mega Integrated Textile Region and Apparel Parks, run by the Ministry of Textiles.",
-"Seven such parks were announced in 2023 in several states."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
 "4a1ed6c425:4": {
 "b": [
 "As per the source, the UN-Habitat Catalogue of Solutions 2026-2029 outlines 81 urban tools and strategies.",
@@ -45207,6 +45198,16 @@
 "The 28 Regional Rural Banks recorded a consolidated net profit of about ₹10,176 crore in FY2025-26, their highest ever (Ministry of Finance / PIB).",
 "It was up from about ₹6,820 crore in FY2025.",
 "RRBs are owned by the Centre (50%), the sponsor bank (35%) and the State Government (15%)."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"6597509885:1": {
+"b": [
+"Warangal, Telangana: Modi inaugurated India's first functional PM MITRA Park there on 10 May 2026 (about ₹1,695 crore).",
+"Virudhunagar (Tamil Nadu) was only the first park to be launched, in March 2023 by the Tamil Nadu CM and the Union Textiles Minister; its infrastructure is still being built.",
+"Dhar (Madhya Pradesh) saw Modi lay the foundation stone of a PM MITRA park in September 2025.",
+"PM MITRA = PM Mega Integrated Textile Region and Apparel Parks, run by the Ministry of Textiles; seven parks were announced in 2023."
 ],
 "m": "claude-sonnet-5-5 (checked against web sources)",
 "t": "2026-12-31"
