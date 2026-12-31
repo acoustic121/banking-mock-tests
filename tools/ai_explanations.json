@@ -12093,15 +12093,6 @@
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
 },
-"e0a65f5aeb:0": {
-"b": [
-"As per the source this question is based on, India's CPI retail inflation rate in July 2026 was 3.93%.",
-"CPI inflation is compiled and released monthly by the National Statistics Office (MoSPI).",
-"The RBI targets CPI inflation at 4% with a tolerance band of plus or minus 2 percentage points under the flexible inflation targeting framework."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
 "022636df19:3": {
 "b": [
 "MRF was named India's most valuable tyre brand in 2026 in the Brand Finance India 100 ranking, as per the question.",
@@ -12179,15 +12170,6 @@
 "The Wizz Voyager card is powered by NFC (Near Field Communication) technology, as per the source.",
 "NFC enables contactless tap-and-pay payments at very short range.",
 "Contactless payments are common in debit, credit and prepaid cards."
-],
-"m": "claude-sonnet-5-5",
-"t": "2026-12-30"
-},
-"53a99f27d6:1": {
-"b": [
-"As per the source this question is based on, the consolidated net profit of Regional Rural Banks in FY2025-26 was Rs 8,176 crore.",
-"RRBs were set up under the Regional Rural Banks Act, 1976; their shares are held by the Centre (50%), the sponsor bank (35%) and the State Government (15%).",
-"NABARD supervises RRBs."
 ],
 "m": "claude-sonnet-5-5",
 "t": "2026-12-30"
@@ -45207,6 +45189,24 @@
 "RBI's framework asks an eligible Credit Co-operative Society to have a minimum net worth of ₹300 crore (with deposits of ₹10,000 crore) to apply for a UCB licence.",
 "It reopens fresh licensing of Urban Co-operative Banks after more than two decades.",
 "UCBs are regulated by the RBI for banking matters and by the Registrar of Cooperative Societies for management matters."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"e0a65f5aeb:3": {
+"b": [
+"India's retail (CPI) inflation was 4.45% in July 2026 (provisional), up from 4.38% in June 2026.",
+"Food inflation was about 5.52% in July 2026.",
+"CPI inflation is compiled by the National Statistics Office (MoSPI); the RBI's target is 4% with a tolerance band of ±2%."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2026-12-31"
+},
+"53a99f27d6:3": {
+"b": [
+"The 28 Regional Rural Banks recorded a consolidated net profit of about ₹10,176 crore in FY2025-26, their highest ever (Ministry of Finance / PIB).",
+"It was up from about ₹6,820 crore in FY2025.",
+"RRBs are owned by the Centre (50%), the sponsor bank (35%) and the State Government (15%)."
 ],
 "m": "claude-sonnet-5-5 (checked against web sources)",
 "t": "2026-12-31"
