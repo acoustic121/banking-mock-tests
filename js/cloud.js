@@ -23,6 +23,7 @@ export async function initCloud(onUser) {
   if (!cloudEnabled) return;
   try {
     const f = await boot();
+    f.auth.getRedirectResult(f.authInst).catch((e) => console.warn('Sign-in redirect failed', e));   // finishes a redirect sign-in (phones)
     f.auth.onAuthStateChanged(f.authInst, (u) => onUser(u ? { uid: u.uid, name: u.displayName || u.email, email: u.email, photo: u.photoURL } : null));
   } catch (e) {
     console.warn('Firebase failed to load', e);
@@ -33,7 +34,17 @@ export async function initCloud(onUser) {
 export async function signIn() {
   const f = await boot();
   const provider = new f.auth.GoogleAuthProvider();
-  await f.auth.signInWithPopup(f.authInst, provider);
+  provider.setCustomParameters({ prompt: 'select_account' });
+  try {
+    await f.auth.signInWithPopup(f.authInst, provider);
+  } catch (e) {
+    // phones / in-app browsers often block the popup: fall back to a full-page redirect (the page returns here signed in)
+    if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/web-storage-unsupported'].includes(e.code)) {
+      await f.auth.signInWithRedirect(f.authInst, provider);
+      return;
+    }
+    throw e;
+  }
 }
 
 export async function signOutUser() {

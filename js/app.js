@@ -120,7 +120,7 @@ function shell(active, inner) {
       <header class="top">
         <button class="burger" data-act="burger" aria-label="Menu">${ICON.menu}</button>
         <div class="search"><input id="q" type="search" placeholder="Search tests, e.g. SBI Clerk, October…" autocomplete="off" value="${esc(ui.q)}">${ICON.search}</div>
-        <div class="userchip">${user ? `<span class="nm">${esc(user.name)}</span>` : ''}${av}</div>
+        <div class="userchip">${user ? `<span class="nm">${esc(user.name)}</span>` : (cloud.cloudEnabled && !cloudErr ? '<button class="btn solid sm" data-act="signin">Sign in</button>' : '')}${av}</div>
       </header>
       <main class="page">${inner}</main>
     </div>
@@ -645,7 +645,13 @@ const actions = {
     if (user) cloud.pushSettings(store.settings).catch(() => {});
     toast('Marking scheme saved');
   },
-  signin() { cloud.signIn().catch((e) => toast('Sign-in failed: ' + (e.code || e.message))); },
+  signin() {
+    cloud.signIn().then(closeModal).catch((e) => {
+      if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') return;
+      toast('Sign-in failed: ' + (e.code || e.message));
+    });
+  },
+  later() { try { sessionStorage.setItem('bp.signin.skip', '1'); } catch (e) { /* ignore */ } closeModal(); },
   signout() { cloud.signOutUser().then(() => toast('Signed out')); },
   sync() { syncNow(false); },
   export() {
@@ -716,6 +722,17 @@ function route() {
 window.addEventListener('hashchange', () => { closeModal(); route(); });
 store.onChange(() => { /* views re-render on navigation */ });
 
+// Ask visitors who are not signed in to register / sign in with Google, so the history follows them to every device.
+function askSignIn() {
+  if (user || cloudErr || !cloud.cloudEnabled) return;
+  try { if (sessionStorage.getItem('bp.signin.skip')) return; } catch (e) { /* storage blocked: ask anyway */ }
+  if ((location.hash.split('/')[1] || '') === 'attempt') return;     // never interrupt a test in progress
+  modal(`<h2>Sign in to save your progress</h2>
+    <p>Register or sign in with your Google account once. Your attempts, answers and analysis are then saved online and are the same on your phone and your laptop.</p>
+    <div class="row" style="margin-top:14px"><button class="btn solid" data-act="signin">Continue with Google</button><button class="btn ghost" data-act="later">Not now</button></div>
+    <p style="font-size:13px;opacity:.75;margin-top:12px">Use the same Google account on every device. Without signing in, your history stays only in this browser.</p>`);
+}
+
 async function boot() {
   app.innerHTML = '<div class="page"><div class="empty">Loading tests…</div></div>';
   try {
@@ -730,7 +747,9 @@ async function boot() {
   cloud.initCloud(async (u, err) => {
     user = u;
     cloudErr = !!err;
-    if (u) await syncNow(true); else route();
+    if (u) { await syncNow(true); return; }
+    route();
+    askSignIn();
   });
 }
 boot();
