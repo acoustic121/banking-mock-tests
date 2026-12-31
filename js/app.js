@@ -196,7 +196,9 @@ function filteredTests(mode) {
     size: (a, b) => b.count - a.count,
   };
   list.sort(sorters[mode === 'attempted' && ui.sort === 'name' ? 'recent' : ui.sort] || sorters.name);
-  return list;
+  // tests the user has attempted come first, then the unattempted ones (each group keeps the chosen sort order)
+  const tried = (t) => (store.attemptsFor(t.id).length ? 0 : 1);
+  return list.map((t, i) => [t, i]).sort((a, b) => tried(a[0]) - tried(b[0]) || a[1] - b[1]).map((x) => x[0]);
 }
 
 function renderList(mode) {
