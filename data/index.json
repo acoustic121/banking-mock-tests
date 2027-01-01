@@ -726,6 +726,28 @@
   "added": "2026-12-30"
  },
  {
+  "id": "jan-dec-2",
+  "title": "jan dec 2",
+  "tag": "Current Affairs",
+  "count": 127,
+  "withExpl": 127,
+  "withAi": 126,
+  "withOcr": 3,
+  "file": "data/tests/jan-dec-2.json",
+  "added": "2027-01-01"
+ },
+ {
+  "id": "jan-dec-2026-ca",
+  "title": "JAN-DEC 2026 CA",
+  "tag": "Current Affairs",
+  "count": 273,
+  "withExpl": 273,
+  "withAi": 260,
+  "withOcr": 1,
+  "file": "data/tests/jan-dec-2026-ca.json",
+  "added": "2027-01-01"
+ },
+ {
   "id": "july-2026-banking-financial-current-affairs-top-75-mcqs",
   "title": "July 2026 Banking & Financial Current Affairs Top 75 MCQs",
   "tag": "Banking & Financial CA",
@@ -1406,6 +1428,17 @@
   "withOcr": 0,
   "file": "data/tests/static-gk-set-1.json",
   "added": "2026-12-31"
+ },
+ {
+  "id": "static-gk-set-2",
+  "title": "STATIC GK SET 2",
+  "tag": "Static GK",
+  "count": 55,
+  "withExpl": 55,
+  "withAi": 0,
+  "withOcr": 0,
+  "file": "data/tests/static-gk-set-2.json",
+  "added": "2027-01-01"
  },
  {
   "id": "summits-2026",

@@ -45211,5 +45211,796 @@
 ],
 "m": "claude-sonnet-5-5 (checked against web sources)",
 "t": "2027-01-01"
+},
+"683a8fd3fa:3": {
+"b": [
+"The book on the Ram Janmabhoomi story is authored by Balbir Punj, so option D is correct.",
+"Balbir Punj is a journalist-columnist and former Rajya Sabha member from the BJP.",
+"Book-author questions are common in current affairs; note the author together with the book title."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"8862ab02e4:0": {
+"b": [
+"The Striped Tiger (Danaus genutia) has been declared the State Butterfly of Chandigarh, so option A is correct.",
+"Chandigarh is a Union Territory that already has a state animal, bird and tree; the butterfly adds to these symbols.",
+"Other options such as Kaiser-i-Hind and Southern Birdwing are also butterflies, but they are not the Chandigarh choice."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"b6d0862df0:1": {
+"b": [
+"Turkey is the country reported to be in advanced talks to join the Pakistan-Saudi defence pact, so option B is correct.",
+"The pact is the Strategic Mutual Defence Agreement signed by Pakistan and Saudi Arabia in September 2025.",
+"Media nicknamed it an 'Islamic NATO' because it treats an attack on one party as an attack on both."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"c7c56c1525:4": {
+"b": [
+"The Snow Leopard, called Sheen-e-She, is the mascot of the Khelo India Winter Games in Ladakh, so option E is correct.",
+"The snow leopard is the iconic big cat of the high Himalaya and is closely linked with Ladakh.",
+"Khelo India is the Government of India's programme to promote sports at grassroots level, launched in 2018."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"f735a6036c:0": {
+"b": [
+"Ludhiana: Punjab's first dog sanctuary was inaugurated there in January 2026 at the Haibowal Dairy Complex, by Punjab minister Sanjeev Arora, as a pilot project.",
+"It is a shelter for stray dogs, meant to help manage the stray-dog problem and support animal welfare in the state."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2027-01-01"
+},
+"ed2bdf1e5b:1": {
+"b": [
+"Keyi Panyor is the district set to become India's first Bio-Happy District under the January 2026 initiative, so option B is correct.",
+"Keyi Panyor is a relatively new district of Arunachal Pradesh, carved out of the Lower Subansiri area.",
+"Arunachal Pradesh is known as the 'Land of the Rising Sun' and is a biodiversity hotspot."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"1b115365a5:1": {
+"b": [
+"National Startup Day is observed every year on January 16, so option B is correct.",
+"The date marks the launch of the Startup India initiative on 16 January 2016.",
+"The Government of India declared January 16 as National Startup Day from 2022."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"af9ea70310:0": {
+"b": [
+"Under NPCI's UPI One World, an international traveler can load up to ₹25,000 into the wallet at one time, so option A is correct.",
+"UPI One World is meant to let foreign visitors make UPI payments in India through a wallet-type facility.",
+"NPCI (National Payments Corporation of India) operates UPI and is an RBI-promoted umbrella organisation."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"4b0c16b784:2": {
+"b": [
+"The Vibrant Villages Programme 2.0 has a total outlay of ₹6,839 crore, so option C is correct.",
+"The first Vibrant Villages Programme (VVP-I) was approved in February 2023 with an outlay of ₹4,800 crore for northern border villages.",
+"The VVP is a Centrally Sponsored Scheme under the Ministry of Home Affairs aimed at border village development."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"4f5151a227:3": {
+"b": [
+"Indian Overseas Bank (IOB) launched the online death claim settlement portal for heirs of deceased depositors, so option D is correct.",
+"Such portals let nominees or legal heirs lodge and track claims without repeated branch visits.",
+"IOB is a public sector bank headquartered in Chennai, Tamil Nadu."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"8965fe60a9:0": {
+"b": [
+"India's first National Cow Culture Museum is proposed in Mathura, so option A is correct.",
+"Mathura in Uttar Pradesh is traditionally regarded as the birthplace of Lord Krishna, who is associated with cow herding.",
+"Mathura lies on the Yamuna river and is a major pilgrimage centre."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"d1ef86c876:2": {
+"b": [
+"Palampur in Himachal Pradesh hosts the state's major tulip garden, so option C is correct.",
+"Srinagar's Indira Gandhi Memorial Tulip Garden, on the Zabarwan foothills beside Dal Lake, is Asia's largest tulip garden.",
+"Palampur is in Kangra district and is known for tea gardens."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"ffa0b37b4c:2": {
+"b": [
+"The new proposed base year for India's GDP and IIP is 2022-23, so option C is correct.",
+"The current base year for both GDP and IIP series is 2011-12.",
+"Statistics such as GDP and IIP are compiled by MoSPI (Ministry of Statistics and Programme Implementation); base years are revised to reflect the changing economy."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"57ee77f0e8:1": {
+"b": [
+"The National Large Optical-Near Infrared Telescope (NLOT) will be built at Hanle in Ladakh, so option B is correct.",
+"Hanle is a high-altitude, cold, dry and dark site, ideal for astronomy, and hosts the Indian Astronomical Observatory.",
+"Hanle is also home to a Dark Sky Reserve in eastern Ladakh."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"a0b670a8fd:1": {
+"b": [
+"Kerala is the first state in India to announce a separate Elderly Budget document, so option B is correct.",
+"The budget focuses on welfare, healthcare and social security of senior citizens.",
+"Kerala is known for having one of the highest shares of elderly population among Indian states."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"20bf6884f9:3": {
+"b": [
+"Goa became the second state with a comprehensive State-level Bird Atlas after Kerala, so option D is correct.",
+"Kerala Bird Atlas was the first such state-wide bird atlas in India, based on systematic citizen-science surveys.",
+"Bird atlases map the distribution and abundance of bird species across a region."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"1470bee830:1": {
+"b": [
+"Alwar is the Rajasthan district that became first in India to reach 100% insurance coverage under 'Insurance for All by 2047', so option B is correct.",
+"The vision aims for every Indian citizen to have insurance cover by 2047, the centenary of independence.",
+"Insurance in India is regulated by IRDAI (Insurance Regulatory and Development Authority of India)."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"4718ea3843:0": {
+"b": [
+"Chatergala Pass is located in the Union Territory of Jammu and Kashmir, so option A is correct.",
+"BRO (Border Roads Organisation) builds and maintains roads in border and mountain areas and often carries out rescue operations.",
+"BRO functions under the Ministry of Defence."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"2aae3b26ea:1": {
+"b": [
+"Slice is the fintech that launched India's first RBI repo rate-linked savings account with UPI-first banking, so option B is correct.",
+"Slice began as a fintech and is now a small finance bank after merging with North East Small Finance Bank.",
+"A repo-linked savings rate means the interest rate moves with the RBI's repo rate, which is the policy rate set by the MPC."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"78c6f7a40c:1": {
+"b": [
+"'Aamchi jaat... manav' means 'My caste is humanity', so option B is correct.",
+"The village declared itself caste-free through a unanimous Gram Sabha resolution; the Marathi motto says humanity is the only identity.",
+"Soundala village is in Ahilyanagar district, Maharashtra."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"ff28d2def7:2": {
+"b": [
+"The LCH Prachand is manufactured by Hindustan Aeronautics Limited (HAL), so option C is correct.",
+"LCH stands for Light Combat Helicopter, a twin-engine attack helicopter designed for high-altitude operations.",
+"It was inducted into the Indian Air Force and Indian Army in October 2022."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"e8df47a493:2": {
+"b": [
+"UIDAI partnered with Google to show authorised Aadhaar Centres on Google Maps, so option C is correct.",
+"UIDAI is the statutory authority that issues the 12-digit Aadhaar number.",
+"The listing helps residents find nearby authorised enrolment and update centres."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"2a00f60b53:3": {
+"b": [
+"The mascots for Census 2027 are Pragati and Vikas, so option D is correct.",
+"Census 2027 is India's first fully digital census and was announced by the Union Home Minister.",
+"The census is conducted in two phases: house listing and population enumeration."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"9b7edbb792:0": {
+"b": [
+"Dipali Das is the first woman in Assam to receive an Indian citizenship certificate under the CAA, so option A is correct.",
+"The Citizenship Amendment Act was passed in 2019 and its rules were notified in March 2024.",
+"CAA offers citizenship to certain minority migrants from Afghanistan, Bangladesh and Pakistan who arrived before the cut-off date."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"702296eb72:0": {
+"b": [
+"Chhattisgarh has been selected to host the first Khelo India Tribal Games 2026, so option A is correct.",
+"Chhattisgarh has a large tribal population, which suits a games event focused on tribal athletes.",
+"Khelo India is the national programme for grassroots sports development."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"9cda6e9962:4": {
+"b": [
+"India's first fully operational Ring Metro was inaugurated in Delhi, so option E is correct.",
+"A ring metro runs in a loop around the city, linking radial lines and reducing the need to travel through the centre.",
+"The Delhi Metro is operated by the Delhi Metro Rail Corporation (DMRC)."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"febb0b6cfd:0": {
+"b": [
+"Smriti Mandhana has become the first cricketer in the world to have her own Barbie doll, so option A is correct.",
+"Mandhana is a left-handed opening batter and a senior player of the Indian women's cricket team.",
+"Barbie is a doll brand by Mattel."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"02d8fc8850:4": {
+"b": [
+"The Indira Gandhi Memorial Tulip Garden, Asia's largest, is in Srinagar, so option E is correct.",
+"It lies on the Zabarwan foothills overlooking Dal Lake and opens to tourists each spring.",
+"It was earlier known as Siraj Bagh."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"496b1397f4:3": {
+"b": [
+"The AI-enabled multilingual chatbot in the TB Mukt Bharat App is called Khushi, so option D is correct.",
+"It gives real-time information on TB symptoms and nearby health centres.",
+"India runs the National TB Elimination Programme and aims to end TB ahead of the global 2030 target."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"3ab1a081a9:2": {
+"b": [
+"BSE's index arm, BSE Index Services, launched the Housing Finance Index, so option C is correct.",
+"Housing finance is a sector of lenders such as housing finance companies and banks providing home loans.",
+"BSE (Bombay Stock Exchange) is Asia's oldest stock exchange and its benchmark index is the Sensex."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"e795a48729:2": {
+"b": [
+"Per the question, the RBI cancelled the licence of Paytm Payments Bank Limited; the other options are operating payments banks.",
+"RBI had restricted Paytm Payments Bank's business since early 2024 over supervisory concerns.",
+"Payments banks can accept deposits (capped per customer) but cannot lend or issue credit cards."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"04fc43ea10:1": {
+"b": [
+"India's first hydrogen-powered train is planned on the Jind to Sonipat route in Haryana, so B is correct.",
+"Hydrogen trains use fuel cells that emit only water vapour, making them a zero-carbon alternative to diesel.",
+"Jind is being developed with a hydrogen production and storage facility to support the train."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"126ab8bfe5:0": {
+"b": [
+"PaRRVA stands for Past Risk and Return Verification Agency, a SEBI-backed body to verify past risk and return claims.",
+"It aims to curb misleading performance claims and improve transparency and investor protection.",
+"SEBI is the securities market regulator, set up in 1988 and given statutory status by the SEBI Act, 1992."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"9fbc59cf11:0": {
+"b": [
+"Rohit Jain is the person who recently assumed charge as RBI Deputy Governor, as per the given answer.",
+"Sanjay Malhotra is the RBI Governor (since December 2024), not a Deputy Governor.",
+"T. Rabi Sankar, Swaminathan J and Poonam Gupta were already serving as Deputy Governors in 2025."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"d02510199e:1": {
+"b": [
+"Project Deepak is a project of the Border Roads Organisation (BRO), which builds and maintains roads in border areas.",
+"BRO was raised in 1960 and functions under the Ministry of Defence.",
+"Project Deepak operates in Himachal Pradesh, with its headquarters at Shimla."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"863409c986:2": {
+"b": [
+"NABARD is the apex development bank for agriculture and rural areas and monitors RRB performance under Viability Plan 2.0.",
+"Regional Rural Banks were set up under the RRB Act, 1976.",
+"RRB ownership is shared by the Centre (50%), the state government (15%) and the sponsor bank (35%)."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"27f609edeb:4": {
+"b": [
+"The Central Prabhari Officer (CPO) Portal was launched by NITI Aayog, the Government of India's policy think tank.",
+"NITI Aayog replaced the Planning Commission in 2015.",
+"The Prabhari Officer concept is associated with NITI Aayog's aspirational districts and blocks monitoring efforts."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"fb259296af:3": {
+"b": [
+"The total approved outlay of the Samudra Manthan (National Offshore mission) is ₹84,084 crore, so D is correct.",
+"The other options are figures used for different schemes and are distractors in this question.",
+"India's ocean-related initiatives are generally coordinated by ministries such as Earth Sciences."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"9a0f854d40:2": {
+"b": [
+"The combined outlay approved for the revamped Khelo India Scheme and the related scheme is ₹36,441 crore, so C is correct.",
+"Khelo India is the Government of India's flagship programme for sports development and talent identification.",
+"Note that ₹84,084 crore and ₹62,500 crore in the options belong to other schemes in this set."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"0fb110c85a:0": {
+"b": [
+"Gujarat's PM Family Care Tracker (PM-FCT) is meant to track maternal and child health through a digital health passport.",
+"The other options (crop loans, vendor pensions, industrial parks, urban housing) relate to other schemes.",
+"Digital tracking helps ensure timely antenatal care, immunisation and follow-up."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"01274f57f6:2": {
+"b": [
+"Under PMFBY, the maximum farmer premium for kharif food grain and oilseed crops is 2% of the sum insured.",
+"For rabi food grain and oilseeds it is 1.5%; for commercial and horticultural crops it is 5%.",
+"PMFBY was launched in 2016; the balance of the premium is shared by the Centre and states."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"3fdada6c78:3": {
+"b": [
+"Per the given answer, the maximum loan under the UP Mukhyamantri Yuva Swarojgar Yojana is ₹25 lakh.",
+"The scheme supports self-employment and new enterprises among the youth of Uttar Pradesh.",
+"State self-employment schemes usually offer bank loans with an interest or margin subsidy."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"f2d3873202:1": {
+"b": [
+"PM Shram Yogi Maandhan (PM-SYM) gives eligible unorganised-sector workers an assured monthly pension of ₹3,000 after age 60.",
+"It covers workers aged 18-40 with monthly income up to ₹15,000; it was launched in 2019.",
+"PM-KISAN is income support, PMFBY is crop insurance and PM SVANidhi is credit for street vendors."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"d3747fcd1e:3": {
+"b": [
+"The total budgetary outlay of the Mobile Phone Manufacturing Scheme (MPMS) is ₹62,500 crore, as approved by the Union Cabinet on 15 July 2026.",
+"It runs for five years, FY 2026-27 to FY 2030-31, and succeeds the PLI scheme for large-scale electronics manufacturing, which ended on 31 March 2026.",
+"The scheme is projected to generate cumulative mobile phone production of about ₹39 lakh crore and around 60,000 direct jobs."
+],
+"m": "claude-sonnet-5-5 (checked against web sources)",
+"t": "2027-01-01"
+},
+"5b35672386:3": {
+"b": [
+"Under Delhi's proposed Durga Scheme, approximately 1,300 pink e-autos were planned, so D is correct.",
+"Pink autos aim to improve women's mobility and create livelihood for women drivers.",
+"Electric autos also support Delhi's clean-air and EV policy goals."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"8ffecad35a:1": {
+"b": [
+"The Thaaimaman Thanga Mothiram scheme is associated with Tamil Nadu, so B is correct.",
+"The name is Tamil: thaaimaman means maternal uncle, thanga mothiram means gold ring.",
+"Tamil Nadu's capital is Chennai and it runs many welfare schemes named in Tamil."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"0661bfd395:1": {
+"b": [
+"PM Dhan-Dhaanya Krishi Yojana focuses on 100 districts, so B is correct.",
+"It targets districts with low agricultural productivity, low credit and poor crop intensity.",
+"It was announced in the Union Budget 2025-26 to raise farm productivity and incomes."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"55e730b93b:2": {
+"b": [
+"PM Viksit Gram Swaraj Yojana has been approved for 2026-27 to 2030-31, so C is correct.",
+"This five-year span matches the 16th Finance Commission cycle (April 2026 to March 2031).",
+"The scheme relates to strengthening rural local governance and Panchayati Raj institutions."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"6d881f04e7:2": {
+"b": [
+"The National Policy for Heritage PPPs targets ₹10,000 crore in investment over 3 years, so C is correct.",
+"The policy seeks private participation in the conservation and upkeep of heritage sites.",
+"Heritage sites are generally protected under the Ancient Monuments and Archaeological Sites and Remains Act, 1958."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"c8ecff3ccb:2": {
+"b": [
+"The Dharohar Museum, the National Museum of Customs and GST, is located in Panaji, Goa, so C is correct.",
+"It showcases the history of customs and indirect taxation in India.",
+"Panaji is the capital of Goa."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"46501b863d:2": {
+"b": [
+"Google's first commercial on-premises quantum computing agreement was signed with the Massachusetts Institute of Technology (MIT), as per the given answer.",
+"On-premises means the hardware is installed at the institution, not accessed only through the cloud.",
+"Google's quantum hardware effort is run by Google Quantum AI, and its Willow chip was unveiled in December 2024."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"bcbb3ffbc7:3": {
+"b": [
+"Dholavira, a Harappan site in Kutch, Gujarat, was recognised as a Best Tourism Village 2026 by UN Tourism.",
+"Dholavira is a UNESCO World Heritage Site (inscribed 2021).",
+"Earlier Indian winners include Pochampally (2021) and Dhordo (2023); UN Tourism was formerly the UNWTO."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"abcadcb056:1": {
+"b": [
+"IRFC became India's 15th Maharatna CPSE in December 2026, so B is correct.",
+"IRFC is the market-borrowing arm of Indian Railways, under the Ministry of Railways.",
+"Maharatna status gives greater financial autonomy, including investing up to ₹5,000 crore in one project without government approval."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"563268272f:0": {
+"b": [
+"India's first fully indigenous AK-203 assault rifle is named SHER, so A is correct.",
+"AK-203 rifles are made by Indo-Russian Rifles Pvt Ltd at Korwa, Amethi, Uttar Pradesh.",
+"The plant is a joint venture between India and Russia for the Indian armed forces."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"fd11505571:3": {
+"b": [
+"India won both the men's and women's titles at the inaugural FIH Youth Hockey5s World Cup 2026, so D is correct.",
+"Hockey5s is a fast five-a-side format played on half a pitch.",
+"FIH, the International Hockey Federation, is headquartered in Lausanne, Switzerland."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"38d00132da:1": {
+"b": [
+"Paul Martin was the 21st Prime Minister of Canada, serving from 2003 to 2006.",
+"He led the Liberal Party and succeeded Jean Chrétien.",
+"Stephen Harper succeeded him in 2006."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"5582ef74df:1": {
+"b": [
+"CM KAMAL stands for Chief Minister Karmasheel Atmanirbhar Mahila Labh Yojana, so B is correct.",
+"The Uttar Pradesh scheme is aimed at women's self-reliance and livelihood.",
+"The other options are plausible-sounding but incorrect expansions."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"84c95a800f:3": {
+"b": [
+"Sanae Takaichi, Prime Minister of Japan, topped Forbes' 2026 list of the World's 100 Most Powerful Women.",
+"She became Japan's first woman Prime Minister in October 2025.",
+"Ursula von der Leyen and Giorgia Meloni have featured near the top of earlier Forbes lists."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"c9b979234f:2": {
+"b": [
+"Kamla Mausi (Kamla Jaan) became India's first transgender mayor by winning the mayoral election of Katni, Madhya Pradesh.",
+"Katni is a city in Madhya Pradesh, known for its limestone.",
+"Shabnam Mausi became India's first transgender MLA in Madhya Pradesh in 1998."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"b2ab487988:2": {
+"b": [
+"Matsya-6000 reached 503 metres in its uncrewed sea trials, so C is correct.",
+"Matsya-6000 is a crewed submersible being developed by NIOT, Chennai, for a depth of 6,000 metres.",
+"It is part of the Samudrayaan project under the Deep Ocean Mission of the Ministry of Earth Sciences."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"8dbb2a38f1:2": {
+"b": [
+"Vijay Diwas is observed on 16 December, the day in 1971 when Pakistani forces surrendered in Dhaka, ending the Indo-Pak war.",
+"The victory led to the creation of Bangladesh; about 93,000 Pakistani troops surrendered.",
+"Kargil Vijay Diwas is a different day, observed on 26 July."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"dfc6bebd6b:0": {
+"b": [
+"SHIGRA stands for Smart High-speed Intelligent Governance for Responsible Action, the AI-powered governance platform launched by Andhra Pradesh.",
+"Such platforms aim to use AI to speed up service delivery and decision-making in state administration.",
+"Exam tip: remember expansions of new scheme and platform acronyms as the key words in sequence."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"8c94074de4:0": {
+"b": [
+"Wayanad is set to become India's first e-waste-free model district, according to the news the question is based on.",
+"In Kerala, waste collection is organised through local bodies and Haritha Karma Sena workers, with Clean Kerala Company involved in handling e-waste.",
+"E-waste in India is governed by the E-Waste (Management) Rules, based on Extended Producer Responsibility."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"21f8cb6a17:3": {
+"b": [
+"Aquí won the Golden Peacock for Best Film at the 57th IFFI 2026, as per the event results cited in the question.",
+"The Golden Peacock is the top award at IFFI, which is held in Goa and organised by the Directorate of Film Festivals.",
+"The Silver Peacock awards are given for Best Director and the Best Actor categories."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"6c074e5584:1": {
+"b": [
+"Sandeep Sarkar was appointed Secretary of the Central Vigilance Commission in November 2026.",
+"The CVC is the apex anti-corruption integrity body in India, statutory since the CVC Act, 2003, and headquartered in New Delhi.",
+"It is headed by the Central Vigilance Commissioner; its origins go back to the Santhanam Committee (1964)."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"64f7b4f538:0": {
+"b": [
+"Rishab Shetty won the Silver Peacock for Best Actor (Male) at IFFI 2026 for Kantara: A Legend – Chapter 1.",
+"The film is a prequel to the 2022 Kannada hit Kantara, which Shetty also directed and starred in.",
+"The Silver Peacock for Best Actor is a major acting award at IFFI's international competition."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"8abadaaffd:2": {
+"b": [
+"Vishal Chaturvedi won the Best Debut Director award in the Indian Feature Film category at IFFI 2026 for Hanuman Ansh.",
+"The other options are not the winner here; several of them (such as Tiago Guedes and Volker Schlöndorff) are international filmmakers.",
+"IFFI has a separate recognition for debut directors to encourage new filmmakers."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"1a6664d4ab:2": {
+"b": [
+"Rajiv Sikri, a former Indian diplomat, is the author of Swami Vivekananda For Our Times.",
+"Swami Vivekananda was born on 12 January 1863, and his birth anniversary is celebrated as National Youth Day.",
+"He represented Hinduism at the 1893 Parliament of the World's Religions in Chicago and founded the Ramakrishna Mission in 1897."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"c2719f424d:2": {
+"b": [
+"The RBI reduced the minimum daily CRR maintenance requirement for scheduled banks to 90 percent, as per the question's answer.",
+"CRR is the share of a bank's Net Demand and Time Liabilities (NDTL) that must be kept as cash with the RBI, and it earns no interest.",
+"Banks must maintain CRR on average over a reporting fortnight, with a daily minimum requirement."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"adbd783d0e:0": {
+"b": [
+"Italy won the Davis Cup 2026 title by beating Spain in the final.",
+"Italy had also won the Davis Cup in 2023 (beating Australia) and 2024 (beating the Netherlands).",
+"The Davis Cup is the premier international team competition in men's tennis, organised by the ITF."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"f06d4c6913:2": {
+"b": [
+"Section 7 of the Aadhaar Act, 2016 allows Aadhaar authentication to be made mandatory for subsidies, benefits and services funded from the Consolidated Fund of India.",
+"Section 3 deals with the entitlement to obtain an Aadhaar number, not with mandatory use for benefits.",
+"The Aadhaar Act, 2016 is administered by the UIDAI, which is headquartered in New Delhi."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"e409485716:3": {
+"b": [
+"The President of the European Central Bank is appointed for a non-renewable term of 8 years.",
+"The ECB, headquartered in Frankfurt, manages monetary policy for the euro area.",
+"Christine Lagarde has been ECB President since November 2019."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"fcad50002e:2": {
+"b": [
+"Pablo Hernández de Cos leads the Bank for International Settlements (BIS) as its General Manager.",
+"He is a former Governor of the Bank of Spain.",
+"The BIS, based in Basel, Switzerland and founded in 1930, is often called the central banks' bank."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"c94c88a6f3:2": {
+"b": [
+"The RBI prescribes a minimum deposit of ₹10,000 crore for credit co-operative societies seeking an on-tap UCB licence, as per the question's answer.",
+"Other criteria in the same framework include a minimum net worth of ₹300 crore and a minimum CRAR of 12 percent.",
+"UCBs are regulated by the RBI for banking functions, while their registration and management fall under cooperative law."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"8a50b37839:0": {
+"b": [
+"Singapore Changi Airport was ranked the world's best airport for 2027 by TIME.",
+"Changi has long been placed at or near the top of global airport rankings.",
+"Hamad International Airport is in Doha, Qatar; Guangzhou Baiyun and Beijing Daxing are in China."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"57fdbe3ce4:3": {
+"b": [
+"Slopaganda was selected as the Oxford Word of the Year 2026.",
+"It is a blend of slop (low-quality AI-generated content) and propaganda, reflecting concern about AI-driven misinformation.",
+"The Word of the Year is chosen by Oxford University Press; 2024's choice was brain rot."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"4743cc8479:0": {
+"b": [
+"Bulgaria, Côte d'Ivoire, Democratic Republic of the Congo and Monaco were removed from the FATF Grey List after the October 2026 Plenary.",
+"The Grey List is the FATF's list of jurisdictions under increased monitoring for strategic AML/CFT deficiencies.",
+"The black list (call for action) includes Iran, North Korea and Myanmar, so Iran cannot be removed from the grey list."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"aea754c212:4": {
+"b": [
+"Dr Jagannath Nayak took over as DRDO Chairman on 2 December 2026, as per the question's answer.",
+"DRDO works under the Ministry of Defence, and its Chairman is also Secretary of the Department of Defence R&D.",
+"Samir V. Kamat and G. Satheesh Reddy are earlier DRDO chairmen; K. Sivan headed ISRO and Tessy Thomas is a DRDO missile scientist."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"b1e7f106cb:3": {
+"b": [
+"The minimum net worth required for credit co-operative societies applying for an on-tap UCB licence is ₹300 crore.",
+"Other requirements in the same framework include a minimum deposit of ₹10,000 crore and a minimum CRAR of 12 percent.",
+"Net worth is the owned funds of the society, its capital plus reserves, and serves as a buffer for depositors."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"33fd405af8:4": {
+"b": [
+"The minimum CRAR required for societies applying for an on-tap UCB licence is 12 percent.",
+"CRAR is capital divided by risk-weighted assets; a higher ratio means a larger buffer against losses.",
+"The same framework requires a minimum net worth of ₹300 crore and deposits of ₹10,000 crore."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"d75ca37c37:2": {
+"b": [
+"Mizoram is the state partner of the 27th Hornbill Festival 2026, as per the question's answer.",
+"The Hornbill Festival is held in Kisama near Kohima, Nagaland, in early December and is called the Festival of Festivals.",
+"It is named after the hornbill, a bird revered in Naga folklore, and began in 2000."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"9b3d5e4aee:2": {
+"b": [
+"Indira Gandhi International Airport (Delhi) secured the 38th position in TIME's World's Best Airports 2027 ranking.",
+"IGI Airport is India's busiest airport and is operated by Delhi International Airport Limited (DIAL).",
+"The other options are Bengaluru, Mumbai, Hyderabad and Chennai airports, which are not the answer here."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"083183741f:3": {
+"b": [
+"The Eighth Schedule of the Constitution currently lists 22 languages.",
+"It originally had 14 languages; Sindhi was added in 1967, and Konkani, Manipuri and Nepali in 1992.",
+"Bodo, Dogri, Maithili and Santhali were added by the 92nd Amendment in 2003."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"9b9a4baad2:3": {
+"b": [
+"18 jurisdictions remained on the FATF Grey List after the October 2026 update, as per the question's answer.",
+"The grey list covers jurisdictions under increased monitoring; the FATF holds plenaries three times a year, in February, June and October.",
+"The FATF was set up in 1989 and is headquartered in Paris."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"2d1a97c447:1": {
+"b": [
+"Northeast India's first public astro-tourism observatory was inaugurated at Anini, Arunachal Pradesh.",
+"Anini is the headquarters of the Dibang Valley district, known for clear skies and low light pollution.",
+"Astro-tourism promotes stargazing; India's Hanle in Ladakh is another known dark-sky site."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"af5e7b298c:2": {
+"b": [
+"Saudi Arabia announced the world's first purple gold coin to mark the 300th anniversary of the first Saudi state.",
+"The first Saudi state was founded in 1727 at Diriyah, and Saudi Arabia observes Founding Day on 22 February.",
+"Purple gold is an alloy of gold and aluminium, known for its purple colour."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"d5e5be14ae:2": {
+"b": [
+"Rohit Bhagat has been appointed Executive Chair and CEO of Flipkart Group, effective late February 2027, as per the question's answer.",
+"Flipkart was founded in 2007 by Sachin Bansal and Binny Bansal.",
+"Walmart acquired a majority stake in Flipkart in 2018."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
+},
+"90dcb33270:2": {
+"b": [
+"Axis Bank was the first bank to launch Apple Pay in India, before HSBC, as per the question's answer.",
+"Apple Pay uses NFC contactless payments and card tokenisation, in which the card number is replaced by a token.",
+"RBI's tokenisation rules, in force since 2022, bar merchants from storing actual card details."
+],
+"m": "claude-sonnet-5-5",
+"t": "2027-01-01"
 }
 }
