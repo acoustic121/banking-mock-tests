@@ -523,7 +523,7 @@ function renderSolution() {
         <div class="qhead"><span class="qno">Question No.${sol.idx + 1} <span class="muted" style="font-weight:500">of ${n}</span></span>
           <span class="pill ${st}">${st === 'ok' ? 'Correct' : st === 'bad' ? 'Incorrect' : 'Skipped'}</span>
           <span class="pill m">Marks ${got > 0 ? '+' : ''}${fmtNum(got)}</span><span class="spacer"></span><span class="tm">You: ${fmtDur(time)}</span></div>
-        <div class="qscroll"><p class="qtext">${esc(q.q)}</p>
+        <div class="qscroll sol"><p class="qtext">${esc(q.q)}</p>
           <div class="opts">${q.o.map((o, i) => {
             const right = i === q.a, mine = ans === i;
             const cls = right ? 'right' : mine ? 'wrong' : '';
