@@ -195,6 +195,8 @@ function filteredTests(mode) {
     added: (a, b) => (b.added || '').localeCompare(a.added || '') || a.title.localeCompare(b.title),
     size: (a, b) => b.count - a.count,
   };
+  // "New first" chip: purely newest-added first (then the older ones), attempted or not
+  if (mode === 'tests' && ui.filter === 'newfirst') return list.sort(sorters.added);
   list.sort(sorters[mode === 'attempted' && ui.sort === 'name' ? 'recent' : ui.sort] || sorters.name);
   // tests the user has attempted come first, then the unattempted ones (each group keeps the chosen sort order)
   const tried = (t) => (store.attemptsFor(t.id).length ? 0 : 1);
@@ -215,7 +217,7 @@ function renderList(mode) {
 function listPage(mode) {
   const tags = [...new Set(tests.map((t) => t.tag))].sort();
   const filters = mode === 'tests'
-    ? [['all', 'All'], ['new', 'Not attempted'], ['done', 'Attempted']].map(([k, l]) => `<button class="chip ${ui.filter === k ? 'on' : ''}" data-act="filter" data-k="${k}">${l}</button>`).join('')
+    ? [['all', 'All'], ['newfirst', 'New first'], ['new', 'Not attempted'], ['done', 'Attempted']].map(([k, l]) => `<button class="chip ${ui.filter === k ? 'on' : ''}" data-act="filter" data-k="${k}">${l}</button>`).join('')
     : '';
   const tagChips = tags.length > 1
     ? `<button class="chip ${ui.tag === 'all' ? 'on' : ''}" data-act="tag" data-k="all">All types</button>` + tags.map((g) => `<button class="chip ${ui.tag === g ? 'on' : ''}" data-act="tag" data-k="${esc(g)}">${esc(g)}</button>`).join('')
@@ -228,7 +230,11 @@ function listPage(mode) {
     <div class="cards" id="list"></div>`);
   const s = $('#sort');
   s.value = mode === 'attempted' && ui.sort === 'name' ? 'recent' : ui.sort;
-  s.addEventListener('change', () => { ui.sort = s.value; renderList(mode); });
+  s.addEventListener('change', () => {
+    ui.sort = s.value;
+    if (ui.filter === 'newfirst') { ui.filter = 'all'; route(); return; } // picking a sort leaves "New first"
+    renderList(mode);
+  });
   renderList(mode);
 }
 
