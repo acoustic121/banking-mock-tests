@@ -377,10 +377,10 @@ function renderAttempt() {
         <div class="qscroll" id="qscroll"><p class="qtext">${esc(q.q)}</p>
           <div class="opts">${q.o.map((o, i) => `<button class="opt ${sel === i ? 'sel' : ''}" data-act="pick" data-i="${i}"><span class="l">${LET[i]}</span><span>${esc(o)}</span></button>`).join('')}</div></div>
         <div class="qfoot">
-          <button class="btn ghost" data-act="prev" ${run.idx === 0 ? 'disabled' : ''}>Previous</button>
-          <button class="btn mark ${run.marked[q.id] ? 'on' : ''}" data-act="mark">${run.marked[q.id] ? 'Unmark' : 'Mark for review'}</button>
+          <button class="btn mark ${run.marked[q.id] ? 'on' : ''}" data-act="mark">${run.marked[q.id] ? 'Unmark' : (last ? 'Mark for review' : 'Mark for review &amp; Next')}</button>
           <button class="btn ghost" data-act="clear" ${sel === undefined || sel === null ? 'disabled' : ''}>Clear response</button>
           <span class="grow"></span>
+          <button class="btn ghost" data-act="prev" ${run.idx === 0 ? 'disabled' : ''}>Previous</button>
           <button class="btn pri" data-act="${last ? 'submit' : 'next'}">${last ? 'Submit Test' : 'Save &amp; Next'}</button>
         </div>
       </section>
@@ -536,8 +536,8 @@ function renderSolution() {
           ${q.ocr ? '<div class="ocr-note">This question was read from an image in the PDF (OCR). If a number or name looks odd, check it against the PDF.</div>' : ''}
         </div>
         <div class="qfoot">
-          <button class="btn ghost" data-act="sprev" ${pos <= 0 ? 'disabled' : ''}>Previous</button>
           <span class="grow"></span>
+          <button class="btn ghost" data-act="sprev" ${pos <= 0 ? 'disabled' : ''}>Previous</button>
           <button class="btn pri" data-act="snext" ${pos < 0 || pos >= vis.length - 1 ? 'disabled' : ''}>Next</button>
         </div>
       </section>
@@ -629,7 +629,14 @@ const actions = {
     persist(); renderAttempt();
   },
   clear() { const q = cache[run.testId].questions[run.idx]; delete run.answers[q.id]; persist(); renderAttempt(); },
-  mark() { const q = cache[run.testId].questions[run.idx]; if (run.marked[q.id]) delete run.marked[q.id]; else run.marked[q.id] = 1; persist(); renderAttempt(); },
+  mark() {
+    const qs = cache[run.testId].questions, q = qs[run.idx];
+    const wasMarked = !!run.marked[q.id];
+    if (wasMarked) delete run.marked[q.id]; else run.marked[q.id] = 1;
+    persist();
+    // marking (not unmarking) moves on to the next question, except on the last one
+    if (!wasMarked && run.idx < qs.length - 1) goQ(run.idx + 1); else renderAttempt();
+  },
   next() { goQ(run.idx + 1); },
   prev() { goQ(run.idx - 1); },
   jump(el) { goQ(Number(el.dataset.i)); $('#pal') && $('#pal').classList.remove('open'); },
