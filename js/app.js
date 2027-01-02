@@ -287,7 +287,7 @@ async function openStart(id) {
 
 function persist() {
   if (!run) return;
-  store.setProgress(run.testId, { idx: run.idx, answers: run.answers, marked: run.marked, visited: run.visited, times: run.times, elapsed: run.elapsed, startedAt: run.startedAt });
+  store.setProgress(run.testId, { idx: run.idx, answers: run.answers, marked: run.marked, visited: run.visited, times: run.times, elapsed: run.elapsed, startedAt: run.startedAt, paused: !!run.paused });
 }
 
 function stopTimer() { clearInterval(timerId); timerId = null; }
@@ -296,7 +296,7 @@ function startTimer() {
   stopTimer();
   let n = 0;
   timerId = setInterval(() => {
-    if (!run || document.visibilityState !== 'visible') return;
+    if (!run || run.paused || document.visibilityState !== 'visible') return;
     run.elapsed++;
     const t = cache[run.testId];
     const q = t.questions[run.idx];
@@ -319,7 +319,7 @@ async function attemptPage(id) {
   if (!run || run.testId !== id) {
     const p = store.getProgress(id);
     run = p
-      ? { testId: id, idx: Math.min(p.idx || 0, t.questions.length - 1), answers: p.answers || {}, marked: p.marked || {}, visited: p.visited || {}, times: p.times || {}, elapsed: p.elapsed || 0, startedAt: p.startedAt || Date.now() }
+      ? { testId: id, idx: Math.min(p.idx || 0, t.questions.length - 1), answers: p.answers || {}, marked: p.marked || {}, visited: p.visited || {}, times: p.times || {}, elapsed: p.elapsed || 0, startedAt: p.startedAt || Date.now(), paused: !!p.paused }
       : { testId: id, idx: 0, answers: {}, marked: {}, visited: {}, times: {}, elapsed: 0, startedAt: Date.now() };
   }
   renderAttempt();
@@ -366,6 +366,7 @@ function renderAttempt() {
       <button class="back" data-act="leave" aria-label="Leave test">${ICON.back}</button>
       <div><div class="t1">Mock Test</div><div class="t2">${esc(t.title)}</div></div>
       <div class="right"><span class="timer" id="timer" title="Time elapsed">${fmtDur(run.elapsed)}</span>
+        <button class="btn sm pause-btn" data-act="pause" title="Pause the test (timer stops)" aria-label="Pause test"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;vertical-align:-2px;margin-right:5px"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span class="ptxt">Pause</span></button>
         <button class="btn sm palette-toggle" data-act="pal">Palette</button>
         <button class="btn sm" data-act="submit">Submit Test</button></div>
     </div>
@@ -390,6 +391,11 @@ function renderAttempt() {
         <div class="pal-grid">${p.grid}</div>
         <div class="pal-foot"><button class="btn solid" data-act="submit">Submit Test</button></div>
       </aside>
+      ${run.paused ? `<div class="paused" role="dialog" aria-label="Test paused"><div class="paused-card">
+        <div class="pz">&#9208;</div><h2>Test paused</h2>
+        <p>Your timer is stopped at <b>${fmtDur(run.elapsed)}</b> and your answers are saved. The questions are hidden until you resume.</p>
+        <button class="btn pri big" data-act="resume">Resume test</button>
+        <button class="btn ghost" data-act="leave">Leave test</button></div></div>` : ''}
     </div></div>`;
   scrollPal();
 }
@@ -623,6 +629,8 @@ const actions = {
   },
   'leave-ok'() { persist(); stopTimer(); run = null; closeModal(); location.hash = '#/tests'; },
   pal() { $('#pal').classList.toggle('open'); },
+  pause() { if (!run) return; run.paused = true; persist(); renderAttempt(); },
+  resume() { if (!run) return; run.paused = false; persist(); renderAttempt(); },
   pick(el) {
     const q = cache[run.testId].questions[run.idx];
     run.answers[q.id] = Number(el.dataset.i);
@@ -685,6 +693,7 @@ const actions = {
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
   if (!el || el.disabled) return;
+  if (run && run.paused && $('.exam') && !['resume', 'leave', 'leave-ok', 'close', 'modal-bg', 'burger'].includes(el.dataset.act)) return; // paused: only Resume / Leave work
   const f = actions[el.dataset.act];
   if (f) f(el, e);
 });
@@ -695,6 +704,7 @@ document.addEventListener('keydown', (e) => {
   if (!exam) return;
   if ($('#modal .overlay')) { if (e.key === 'Escape') closeModal(); return; }
   if (run && location.hash.startsWith('#/attempt/')) {
+    if (run.paused) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); actions.resume(); } return; }
     const t = cache[run.testId], q = t.questions[run.idx], k = e.key.toLowerCase();
     let i = 'abcdefgh'.indexOf(k); if (i < 0 && /^[1-8]$/.test(k)) i = Number(k) - 1;
     if (i >= 0 && i < q.o.length) { run.answers[q.id] = i; persist(); renderAttempt(); }
